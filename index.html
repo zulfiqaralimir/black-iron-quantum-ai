@@ -1934,13 +1934,13 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #ma .ma-media{margin:0;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid rgba(92,195,230,.25);box-shadow:0 24px 60px rgba(0,0,0,.55)}
 #ma .ma-media video{width:100%;height:100%;object-fit:cover;display:block;background:#070b16}
 #ma .ma-media{position:relative}
-#ma .ma-media video{animation:maDrift 18s ease-in-out infinite alternate;transform-origin:60% 55%}
-#ma .ma-media.playing video{animation:none}
-@keyframes maDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.2%,.6%,0)}}
-#ma .ma-brand{position:absolute;left:57%;right:1%;top:24%;display:flex;flex-direction:column;align-items:center;gap:.25rem;pointer-events:none;text-align:center}
-#ma .ma-brand img{width:46%;max-width:130px;height:auto;display:block}
-#ma .ma-brand span{font-family:var(--mono);font-size:clamp(.5rem,1.1vw,.68rem);letter-spacing:.16em;text-transform:uppercase;color:#0c1324;font-weight:700;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){#ma .ma-media video{animation:none}}
+#ma .ma-stage{position:absolute;inset:0;animation:maDrift 12s ease-in-out infinite alternate;transform-origin:60% 55%}
+#ma .ma-media.playing .ma-stage{animation:none}
+@keyframes maDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2.5%,1%,0)}}
+#ma .ma-brand{position:absolute;left:74.5%;width:22%;bottom:61%;display:flex;flex-direction:column;align-items:center;gap:.25rem;pointer-events:none;text-align:center}
+#ma .ma-brand img{width:78%;height:auto;display:block}
+#ma .ma-brand span{font-family:var(--mono);font-size:clamp(.42rem,.85vw,.6rem);letter-spacing:.06em;text-transform:uppercase;color:#0c1324;font-weight:700;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#ma .ma-stage{animation:none}}
 @media(max-width:900px){#ma .ma-hero{grid-template-columns:minmax(0,1fr);padding:6.5rem 1.5rem 2rem;gap:2rem}#ma .ma-media{order:-1;max-width:520px;margin:0 auto;width:100%}}
 #ma .svcs-hero h1,#advisory .svcs-hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f4efe4!important;-webkit-text-fill-color:#f4efe4!important;animation:none!important;opacity:1!important;transform:none!important;text-shadow:0 10px 40px rgba(0,0,0,.6)}
 #ma .svcs-hero h1 em,#advisory .svcs-hero h1 em{background:none!important;color:#e8bb55!important;-webkit-text-fill-color:#e8bb55!important;animation:none!important}
@@ -2831,8 +2831,8 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
     </div>
     <figure class="ma-media">
       <!-- Replace media/ma/handshake.mp4 / .webm with the final animation (see CLAUDE.md). Until then the poster shows. -->
-      <video id="ma-video" muted loop playsinline preload="none" poster="media/logo/Mergers%20and%20Aquisition.jpg" width="1024" height="1024" aria-label="Two executives shaking hands in a glass boardroom, with Mergers &amp; Acquisitions on the wall" data-src-webm="media/ma/handshake.webm" data-src-mp4="media/ma/handshake.mp4"></video>
-      <div class="ma-brand" aria-hidden="true"><img src="media/logo/logo-dark.png" alt=""><span>Black Iron Quantum AI</span></div>
+      <div class="ma-stage"><video id="ma-video" muted loop playsinline preload="none" poster="media/logo/Mergers%20and%20Aquisition.jpg" width="1024" height="1024" aria-label="Two executives shaking hands in a glass boardroom, with Mergers &amp; Acquisitions on the wall" data-src-webm="media/ma/handshake.webm" data-src-mp4="media/ma/handshake.mp4"></video>
+      <div class="ma-brand" aria-hidden="true"><img src="media/logo/logo-dark.png" alt=""><span>Black Iron Quantum AI</span></div></div>
     </figure>
   </div>
   <div class="svcs-grid" id="ma-cap">
@@ -2982,9 +2982,20 @@ function showPage(id) {
   pg.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   closeMenu();
+  if (id !== 'home' ? location.hash !== '#' + id : location.hash) { try { history.replaceState(null, '', id === 'home' ? location.pathname + location.search : '#' + id); } catch (e) {} }
   setTimeout(initAnimations, 60);
   if (typeof hsVisibilityChange === 'function') hsVisibilityChange(id);
 }
+/* restore the page from the URL hash on load / back-forward */
+(function(){
+  function fromHash(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    var el=id&&document.getElementById(id);
+    if(el&&el.classList.contains('page')&&!el.classList.contains('active'))showPage(id);
+  }
+  document.addEventListener('DOMContentLoaded',fromHash);
+  window.addEventListener('hashchange',fromHash);
+})();
 function goClients() {
   showPage('home');
   setTimeout(function(){ var el=document.getElementById('clients'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
