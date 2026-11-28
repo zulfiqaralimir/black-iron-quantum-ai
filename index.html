@@ -2616,6 +2616,14 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
         <div class="team-line"></div>
         <p class="team-desc">University of Hafr Al-Batin, Eastern Province, Saudi Arabia</p>
       </div>
+      <div class="team-card"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+        <div class="team-role">Economics Research Team</div>
+        <div class="team-photo"><span class="t-orbit o1"></span><span class="t-orbit o2"></span><div class="team-photo-in"><span class="team-initials">AA</span></div></div>
+        <div class="team-name">Dr. Ahsan Abbass</div>
+        <div class="team-title">Senior Economist</div>
+        <div class="team-line"></div>
+        <p class="team-desc">Gold Medalist</p>
+      </div>
   </div>
 </div>
 
@@ -4278,7 +4286,7 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
     var img=c.querySelector('img'),n=c.querySelector('.team-name'),t=c.querySelector('.team-title');if(!n)return;
     var m=document.createElement('span');m.className='tc-m';
     m.innerHTML='<i></i><span></span><small></small>';
-    if(img){var im=new Image();im.src=img.getAttribute('src');im.alt=n.textContent;m.querySelector('i').appendChild(im)}
+    if(img){var im=new Image();im.src=img.getAttribute('src');im.alt=n.textContent;m.querySelector('i').appendChild(im)}else{var ini=c.querySelector('.team-initials');if(ini){var q=m.querySelector('i');q.textContent=ini.textContent;q.style.cssText+=';display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:2rem;color:#b07d10;background:radial-gradient(circle at 30% 25%,#fff6dc,#f0dca0 60%,#e8bb55)'}}
     m.children[1].textContent=n.textContent.trim();m.children[2].textContent=t?t.textContent.trim():'';
     box.appendChild(m);
   });
