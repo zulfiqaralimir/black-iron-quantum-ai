@@ -4028,5 +4028,15 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9997;pointer-events:non
 footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 </style>
+<style id="crystal-light">
+/* light-gold crystal flash */
+.client-card.featured .shine,.nav-pill::before,.ann-cta::before{
+ background:linear-gradient(100deg,transparent 0%,rgba(255,236,170,0) 30%,rgba(255,240,190,.35) 44%,rgba(255,252,235,.95) 49%,rgba(255,226,140,.55) 52%,rgba(190,235,255,.35) 57%,rgba(255,240,190,.25) 62%,transparent 75%)!important;
+ mix-blend-mode:screen;filter:drop-shadow(0 0 10px rgba(255,226,140,.65)) saturate(1.2)}
+.client-card.featured .shine{width:55%}
+.client-card.featured .shine::after,.nav-pill::after{content:"";position:absolute;top:0;bottom:0;left:62%;width:3%;background:linear-gradient(100deg,transparent,rgba(255,248,215,.8),transparent);pointer-events:none}
+.nav-pill{box-shadow:0 0 0 1px rgba(255,226,140,.5),0 6px 22px rgba(232,187,85,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.clients-section .cn-light{background:conic-gradient(from 200deg at 50% -10%,transparent 0 30%,rgba(255,236,170,.16) 35%,rgba(255,252,235,.22) 37%,rgba(255,226,140,.10) 40%,transparent 44%,rgba(190,235,255,.12) 56%,rgba(255,236,170,.08) 60%,transparent 66%)}
+</style>
 </body>
 </html>
