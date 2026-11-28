@@ -2023,6 +2023,52 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 @media(max-width:900px){#ma .ma-tl{padding:.5rem 1.25rem 1.5rem}#ma .ma-tl-dot{width:34px;height:34px}#ma .ma-tl-list::before,#ma .ma-tl-list::after{top:16px}#ma .ma-tl-name{font-size:.6rem;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){#ma:not(.ma-motion) .ma-tl-dot,#ma:not(.ma-motion) .ma-tl-name,#ma:not(.ma-motion) .ma-tl-list::after{animation:none}#ma:not(.ma-motion) .ma-tl-dot{border-color:#e8bb55;color:#e8bb55}#ma:not(.ma-motion) .ma-tl-name{color:#f4efe4}#ma:not(.ma-motion) .ma-tl-list::after{transform:scaleX(1)}}
 @media(max-width:900px){#ma .ma-hero{padding:6rem 1.25rem 2rem}}
+#ma .ma-hero{padding-top:1.2rem;padding-bottom:.6rem;gap:2.5rem}
+#ma .ma-media{width:min(100%,50vh);margin-left:auto;margin-right:0}
+#ma .ma-copy h1{margin:.2rem 0 .7rem}
+#ma .ma-copy .ma-sub{margin-bottom:.8rem}
+#ma .ma-copy p{margin-bottom:.7rem}
+#ma .ma-pillars{margin:.9rem 0 1.2rem}
+#ma .ma-tl{padding:.2rem 3.5rem 1.2rem}
+#ma .ma-marq{padding:.2rem 3.5rem 1.5rem}
+#ma .ma-marq-t{margin-bottom:.6rem}
+@media(max-width:900px){#ma .ma-hero{padding-top:1.5rem}#ma .ma-media{width:100%;max-width:520px;margin:0 auto}}
+#ma .ma-band{max-width:1200px;margin:0 auto;padding:0 3.5rem 1.2rem;display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:center}
+#ma .ma-band .ma-tl,#ma .ma-band .ma-marq{padding:0;margin:0;max-width:none;min-width:0}
+#ma .ma-band .ma-marq-t{text-align:left;margin-bottom:.5rem}
+#ma .ma-band .ma-logo{width:140px;height:64px}
+#ma .ma-copy h1{font-size:clamp(2rem,3.3vw,3.1rem)}
+#ma .ma-hero{padding-top:1rem;padding-bottom:.4rem}
+@media(max-width:900px){#ma .ma-band{grid-template-columns:minmax(0,1fr);padding:0 1.25rem 1.5rem;gap:1.2rem}#ma .ma-band .ma-marq-t{text-align:center}#ma .ma-copy h1{font-size:clamp(1.9rem,6.2vw,3rem)}}
+#ma .ma-band{grid-template-columns:minmax(0,1fr);gap:.5rem;padding:0 3.5rem .8rem}
+#ma .ma-band .ma-marq-t{text-align:center;margin-bottom:.3rem}
+#ma .ma-band .ma-logo{width:150px;height:54px;padding:.2rem .6rem}
+#ma .ma-band .ma-tl{max-width:760px;width:100%;margin:0 auto}
+#ma .ma-band .ma-tl-dot{width:32px;height:32px;font-size:.78rem}
+#ma .ma-band .ma-tl-list::before,#ma .ma-band .ma-tl-list::after{top:15px}
+#ma .ma-band .ma-tl-list li{gap:.4rem}
+#ma .ma-pillars{margin:.7rem 0 1rem;gap:.4rem}
+#ma .ma-pillars span{font-size:.72rem;padding:.4rem .75rem}
+#ma .ma-media{width:min(100%,46vh)}
+#ma .ma-badge{right:2%;bottom:2%;padding:.6rem .9rem}
+#ma .ma-puzzle{width:78px}
+#ma .ma-badge b{font-size:1rem}
+#ma .ma-badge small{white-space:nowrap;font-size:.6rem}
+#ma .ma-flip{perspective:1000px;overflow:visible;background:none!important;box-shadow:none!important;backdrop-filter:none!important;border:0;padding:0;min-height:230px;cursor:pointer;outline:0}
+#ma .ma-flip::after{display:none}
+#ma .fc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#ma .ma-flip:hover .fc-inner,#ma .ma-flip:focus-visible .fc-inner,#ma .ma-flip.flipped .fc-inner{transform:rotateY(180deg)}
+#ma .fc-face{position:absolute;inset:0;padding:2rem 1.8rem;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid rgba(232,187,85,.22);background:linear-gradient(160deg,#142040,#0b1226);box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
+#ma .fc-front .svc-p{margin-bottom:.4rem}
+#ma .fc-hint{position:absolute;left:1.8rem;bottom:1rem;font:600 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e8bb55;opacity:.8}
+#ma .fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,#1b2a52,#0e1630);border-color:rgba(92,195,230,.45);display:flex;flex-direction:column;justify-content:center}
+#ma .fc-back::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.08) 48%,transparent 60%);pointer-events:none}
+#ma .fc-back .svc-h{color:#e8bb55;margin-bottom:.8rem}
+#ma .fc-back ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+#ma .fc-back li{position:relative;padding-left:1.1rem;font-size:.88rem;line-height:1.5;color:#e6e1d4}
+#ma .fc-back li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#5cc3e6}
+@media(hover:none){#ma .ma-flip:hover .fc-inner{transform:none}#ma .ma-flip.flipped .fc-inner{transform:rotateY(180deg)}#ma .fc-hint{content:"Tap for detail"}}
+@media(prefers-reduced-motion:reduce){#ma:not(.ma-motion) .fc-inner{transition:none}}
 @media(max-width:900px){#ma .ma-hero{grid-template-columns:minmax(0,1fr);padding:6.5rem 1.5rem 2rem;gap:2rem}#ma .ma-media{order:-1;max-width:520px;margin:0 auto;width:100%}}
 #ma .svcs-hero h1,#advisory .svcs-hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f4efe4!important;-webkit-text-fill-color:#f4efe4!important;animation:none!important;opacity:1!important;transform:none!important;text-shadow:0 10px 40px rgba(0,0,0,.6)}
 #ma .svcs-hero h1 em,#advisory .svcs-hero h1 em{background:none!important;color:#e8bb55!important;-webkit-text-fill-color:#e8bb55!important;animation:none!important}
@@ -2937,6 +2983,11 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       </div>
     </figure>
   </div>
+  <div class="ma-band">
+  <div class="ma-marq" aria-label="Our clients and partners">
+    <p class="ma-marq-t">Trusted by clients &amp; partners</p>
+    <div class="ma-marq-view"><div class="ma-marq-track"><div class="ma-marq-group"><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div></div><div class="ma-marq-group" aria-hidden="true"><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="" loading="lazy"></div></div></div></div>
+  </div>
   <div class="ma-tl" aria-label="Our deal process: Screening, Valuation, Diligence, Closing">
     <ol class="ma-tl-list">
       <li style="--i:0"><span class="ma-tl-dot">1</span><span class="ma-tl-name">Screening</span></li>
@@ -2945,17 +2996,14 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       <li style="--i:3"><span class="ma-tl-dot">4</span><span class="ma-tl-name">Closing</span></li>
     </ol>
   </div>
-  <div class="ma-marq" aria-label="Our clients and partners">
-    <p class="ma-marq-t">Trusted by clients &amp; partners</p>
-    <div class="ma-marq-view"><div class="ma-marq-track"><div class="ma-marq-group"><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div></div><div class="ma-marq-group" aria-hidden="true"><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="" loading="lazy"></div></div></div></div>
   </div>
   <div class="svcs-grid" id="ma-cap">
-    <div class="svc-card"><span class="svc-n">01</span><div class="svc-h">Merger Strategy</div><p class="svc-p">Evaluating strategic opportunities for business combinations and corporate restructuring.</p></div>
-    <div class="svc-card"><span class="svc-n">02</span><div class="svc-h">Acquisition Analysis</div><p class="svc-p">Assessing potential acquisition targets, financial viability, and strategic alignment.</p></div>
-    <div class="svc-card"><span class="svc-n">03</span><div class="svc-h">Business Valuation</div><p class="svc-p">Applying financial valuation methodologies to estimate enterprise and equity value.</p></div>
-    <div class="svc-card"><span class="svc-n">04</span><div class="svc-h">Financial Due Diligence</div><p class="svc-p">Examining financial performance, risks, liabilities, and transaction-related considerations.</p></div>
-    <div class="svc-card"><span class="svc-n">05</span><div class="svc-h">Deal Structuring</div><p class="svc-p">Exploring transaction structures and financing considerations.</p></div>
-    <div class="svc-card"><span class="svc-n">06</span><div class="svc-h">Post-Merger Integration</div><p class="svc-p">Understanding operational, financial, and strategic integration challenges.</p></div>
+    <div class="svc-card ma-flip" tabindex="0" role="group" aria-label="Merger Strategy"><div class="fc-inner"><div class="fc-face fc-front"><span class="svc-n">01</span><div class="svc-h">Merger Strategy</div><p class="svc-p">Evaluating strategic opportunities for business combinations and corporate restructuring.</p><span class="fc-hint">Hover for detail</span></div><div class="fc-face fc-back"><div class="svc-h">Merger Strategy</div><ul><li>Strategic fit &amp; synergy screening</li><li>Merger, JV or restructuring options</li><li>Board-ready recommendation</li></ul></div></div></div>
+    <div class="svc-card ma-flip" tabindex="0" role="group" aria-label="Acquisition Analysis"><div class="fc-inner"><div class="fc-face fc-front"><span class="svc-n">02</span><div class="svc-h">Acquisition Analysis</div><p class="svc-p">Assessing potential acquisition targets, financial viability, and strategic alignment.</p><span class="fc-hint">Hover for detail</span></div><div class="fc-face fc-back"><div class="svc-h">Acquisition Analysis</div><ul><li>Target screening against your criteria</li><li>Financial viability &amp; affordability</li><li>Strategic alignment &amp; key risks</li></ul></div></div></div>
+    <div class="svc-card ma-flip" tabindex="0" role="group" aria-label="Business Valuation"><div class="fc-inner"><div class="fc-face fc-front"><span class="svc-n">03</span><div class="svc-h">Business Valuation</div><p class="svc-p">Applying financial valuation methodologies to estimate enterprise and equity value.</p><span class="fc-hint">Hover for detail</span></div><div class="fc-face fc-back"><div class="svc-h">Business Valuation</div><ul><li>DCF, comparables &amp; precedent deals</li><li>Enterprise and equity value</li><li>Sensitivity &amp; scenario ranges</li></ul></div></div></div>
+    <div class="svc-card ma-flip" tabindex="0" role="group" aria-label="Financial Due Diligence"><div class="fc-inner"><div class="fc-face fc-front"><span class="svc-n">04</span><div class="svc-h">Financial Due Diligence</div><p class="svc-p">Examining financial performance, risks, liabilities, and transaction-related considerations.</p><span class="fc-hint">Hover for detail</span></div><div class="fc-face fc-back"><div class="svc-h">Financial Due Diligence</div><ul><li>Quality of earnings &amp; cash flow</li><li>Debt, liabilities &amp; contingent risks</li><li>Red-flag report for negotiation</li></ul></div></div></div>
+    <div class="svc-card ma-flip" tabindex="0" role="group" aria-label="Deal Structuring"><div class="fc-inner"><div class="fc-face fc-front"><span class="svc-n">05</span><div class="svc-h">Deal Structuring</div><p class="svc-p">Exploring transaction structures and financing considerations.</p><span class="fc-hint">Hover for detail</span></div><div class="fc-face fc-back"><div class="svc-h">Deal Structuring</div><ul><li>Cash, stock or hybrid consideration</li><li>Financing &amp; capital structure</li><li>Tax and legal-structure considerations</li></ul></div></div></div>
+    <div class="svc-card ma-flip" tabindex="0" role="group" aria-label="Post-Merger Integration"><div class="fc-inner"><div class="fc-face fc-front"><span class="svc-n">06</span><div class="svc-h">Post-Merger Integration</div><p class="svc-p">Understanding operational, financial, and strategic integration challenges.</p><span class="fc-hint">Hover for detail</span></div><div class="fc-face fc-back"><div class="svc-h">Post-Merger Integration</div><ul><li>Operational &amp; systems integration</li><li>Financial reporting alignment</li><li>Synergy tracking &amp; 100-day plan</li></ul></div></div></div>
   </div>
   <div class="svcs-cta">
     <div class="cta-strip">
@@ -4776,6 +4824,29 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
   new MutationObserver(function(){size();kick()}).observe(sec,{attributes:true,attributeFilter:['class']});
   if(window.ResizeObserver)new ResizeObserver(function(){size();kick()}).observe(cv);
   document.addEventListener('visibilitychange',kick);size();kick();
+})();
+</script>
+<script>
+/* M&A cards: tap to flip on touch devices */
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#ma .ma-flip');if(c&&matchMedia('(hover:none)').matches)c.classList.toggle('flipped')});
+/* Gold spark burst on button clicks (site-wide) */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999';document.body.appendChild(cv);
+  var ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),sp=[],raf=0;
+  function fit(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}fit();addEventListener('resize',fit);
+  function loop(){raf=0;ctx.clearRect(0,0,innerWidth,innerHeight);
+    sp=sp.filter(function(p){return p.l>0});
+    sp.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.l-=.022;
+      ctx.globalAlpha=Math.max(p.l,0);ctx.fillStyle=p.c;ctx.shadowColor='#e8bb55';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()});
+    ctx.globalAlpha=1;ctx.shadowBlur=0;if(sp.length)raf=requestAnimationFrame(loop)}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.btn-gold,.btn-ghost,.ma-btn-outline,.nav-pill,button:not(.ma-motion-btn)');if(!b)return;
+    var x=e.clientX,y=e.clientY;if(!x&&!y){var r=b.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
+    for(var i=0;i<26;i++){var a=Math.random()*6.283,v=2+Math.random()*4.5;
+      sp.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,r:1.2+Math.random()*2.2,l:1,c:Math.random()<.25?'#fff3c4':'#e8bb55'})}
+    if(!raf)raf=requestAnimationFrame(loop)},true);
 })();
 </script>
 </body>
