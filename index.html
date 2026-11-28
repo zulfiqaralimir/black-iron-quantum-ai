@@ -1951,6 +1951,14 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       </ul>
     </li>
     <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li class="has-sub"><a href="#" onclick="showPage('advisory');return false">Advisory &amp; Consulting <span class="caret">&#9662;</span></a>
+      <ul class="sub">
+        <li><a href="#" onclick="showPage('ma');return false">Mergers &amp; Acquisitions (M&amp;A)</a></li>
+        <li><a href="#" onclick="showPage('advisory');return false">Financial &amp; Strategic Advisory</a></li>
+        <li><a href="#" onclick="showPage('advisory');return false">Business Valuation</a></li>
+        <li><a href="#" onclick="showPage('advisory');return false">Due Diligence</a></li>
+      </ul>
+    </li>
     <li><a href="#" onclick="goClients();return false">Our Clients</a></li>
     <li><a href="#" onclick="showPage('contact')">Contact</a></li>
   </ul>
@@ -1968,6 +1976,11 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   <a class="mm-sub mm-sub2" onclick="showPage('economics');closeMenu()">Economic Think Tank</a>
   <a onclick="showPage('ecosystem');closeMenu()">Incubation &amp; Ecosystem</a>
   <a onclick="showPage('services');closeMenu()">Services</a>
+  <a class="mm-head">Advisory &amp; Consulting</a>
+  <a class="mm-sub" onclick="showPage('ma');closeMenu()">Mergers &amp; Acquisitions (M&amp;A)</a>
+  <a class="mm-sub" onclick="showPage('advisory');closeMenu()">Financial &amp; Strategic Advisory</a>
+  <a class="mm-sub" onclick="showPage('advisory');closeMenu()">Business Valuation</a>
+  <a class="mm-sub" onclick="showPage('advisory');closeMenu()">Due Diligence</a>
   <a onclick="goClients();closeMenu()">Our Clients</a>
   <a onclick="showPage('contact');closeMenu()">Contact</a>
 </div>
@@ -2742,6 +2755,72 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       <a class="btn-gold" href="#" onclick="showPage('contact')">Start a Conversation</a>
     </div>
   </div>
+</div>
+
+<!-- ══════════ ADVISORY & CONSULTING PAGE ══════════ -->
+<div id="advisory" class="page">
+  <div class="svcs-hero">
+    <p class="sec-eyebrow" style="text-align:center;">Advisory &amp; Consulting</p>
+    <h1>Advisory <em>&amp;</em> Consulting</h1>
+  </div>
+  <div class="svcs-grid">
+    <div class="svc-card" style="cursor:pointer" onclick="showPage('ma')">
+      <span class="svc-n">01</span>
+      <div class="svc-h">Mergers &amp; Acquisitions (M&amp;A)</div>
+      <a class="sub-card-link" href="#" onclick="showPage('ma');return false">Learn more →</a>
+    </div>
+    <div class="svc-card">
+      <span class="svc-n">02</span>
+      <div class="svc-h">Financial &amp; Strategic Advisory</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-n">03</span>
+      <div class="svc-h">Business Valuation</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-n">04</span>
+      <div class="svc-h">Due Diligence</div>
+    </div>
+  </div>
+  <div class="svcs-cta">
+    <div class="cta-strip">
+      <div><h3>Discuss an Advisory Mandate</h3></div>
+      <a class="btn-gold" href="#" onclick="showPage('contact')">Start a Conversation</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ M&A ADVISORY PAGE ══════════ -->
+<div id="ma" class="page">
+  <div class="svcs-hero">
+    <p class="sec-eyebrow" style="text-align:center;">Advisory &amp; Consulting</p>
+    <h1>Mergers &amp; Acquisitions <em>(M&amp;A)</em> Advisory</h1>
+    <p><strong>Strategic Insights. Smarter Transactions. Sustainable Growth.</strong></p>
+    <p>At Black Iron Quantum AI, we explore and support strategic business transactions through research-driven financial analysis, valuation methodologies, and data-informed decision-making.</p>
+    <p>Our Mergers &amp; Acquisitions advisory capabilities focus on helping businesses evaluate growth opportunities, assess potential acquisition targets, and understand the financial and strategic implications of corporate transactions.</p>
+  </div>
+  <div style="max-width:720px;margin:0 auto 2.5rem;padding:0 1rem;text-align:center">
+    <img src="media/logo/Mergers%20and%20Aquisition.jpg" alt="Two executives shaking hands in a boardroom beside a glass puzzle, with Mergers &amp; Acquisitions on the glass wall" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
+    <p style="margin-top:1rem"><strong>M&amp;A Research:</strong> Studying transaction strategies, valuation models, and market opportunities.</p>
+  </div>
+  <div class="svcs-grid">
+    <div class="svc-card"><span class="svc-n">01</span><div class="svc-h">Merger Strategy</div><p class="svc-p">Evaluating strategic opportunities for business combinations and corporate restructuring.</p></div>
+    <div class="svc-card"><span class="svc-n">02</span><div class="svc-h">Acquisition Analysis</div><p class="svc-p">Assessing potential acquisition targets, financial viability, and strategic alignment.</p></div>
+    <div class="svc-card"><span class="svc-n">03</span><div class="svc-h">Business Valuation</div><p class="svc-p">Applying financial valuation methodologies to estimate enterprise and equity value.</p></div>
+    <div class="svc-card"><span class="svc-n">04</span><div class="svc-h">Financial Due Diligence</div><p class="svc-p">Examining financial performance, risks, liabilities, and transaction-related considerations.</p></div>
+    <div class="svc-card"><span class="svc-n">05</span><div class="svc-h">Deal Structuring</div><p class="svc-p">Exploring transaction structures and financing considerations.</p></div>
+    <div class="svc-card"><span class="svc-n">06</span><div class="svc-h">Post-Merger Integration</div><p class="svc-p">Understanding operational, financial, and strategic integration challenges.</p></div>
+  </div>
+  <div class="svcs-cta">
+    <div class="cta-strip">
+      <div>
+        <h3>Our Approach</h3>
+        <p>We combine financial engineering, quantitative research, strategic analysis, and emerging AI capabilities to support informed corporate decision-making.</p>
+      </div>
+      <a class="btn-gold" href="#" onclick="showPage('contact')">Start a Conversation</a>
+    </div>
+  </div>
+  <p style="text-align:center;padding:1.5rem 1rem;font-weight:600">Black Iron Quantum AI — Advancing Financial Intelligence Through Research and Technology.</p>
 </div>
 
 <!-- ══════════ CONTACT PAGE ══════════ -->
