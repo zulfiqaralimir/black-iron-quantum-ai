@@ -1965,17 +1965,31 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #ma .ma-lights{position:absolute;left:11%;top:6%;width:30%;height:66%;pointer-events:none}
 #ma .ma-lights i{position:absolute;width:6px;height:4px;border-radius:1px;background:#ffd890;box-shadow:0 0 8px 2px rgba(255,210,130,.7);opacity:0;animation:maTwinkle var(--d) ease-in-out var(--t) infinite}
 @keyframes maTwinkle{0%,100%{opacity:0}45%,60%{opacity:.75}}
-#ma .ma-glint{position:absolute;left:17%;top:79%;width:46%;height:16%;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);background-size:300% 100%;animation:maGlint 6s ease-in-out 2s infinite;-webkit-mask:radial-gradient(ellipse at center,#000 40%,transparent 75%);mask:radial-gradient(ellipse at center,#000 40%,transparent 75%)}
-@keyframes maGlint{0%{background-position:150% 0}40%,100%{background-position:-50% 0}}
+#ma .ma-glint{position:absolute;left:15%;top:78%;width:50%;height:19%;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,transparent 28%,rgba(255,255,255,.95) 48%,transparent 68%);background-size:300% 100%;animation:maGlint 4.5s ease-in-out .8s infinite;-webkit-mask:radial-gradient(ellipse at center,#000 45%,transparent 80%);mask:radial-gradient(ellipse at center,#000 45%,transparent 80%)}
+#ma .ma-glow{position:absolute;left:14%;top:77%;width:52%;height:21%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at center,rgba(150,215,255,.55),transparent 70%);animation:maPulse 3.2s ease-in-out infinite alternate}
+@keyframes maGlint{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+@keyframes maPulse{from{opacity:.05}to{opacity:.85}}
 #ma .ma-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(7,11,22,.4))}
-#ma .ma-badge{position:absolute;left:-5%;bottom:8%;background:rgba(12,19,36,.88);backdrop-filter:blur(10px);padding:.9rem 1.2rem;border-radius:4px;border-left:3px solid #e8bb55;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);animation:maFloat 6s ease-in-out infinite alternate}
+#ma .ma-badge{position:absolute;right:-3%;bottom:-5%;background:rgba(12,19,36,.88);backdrop-filter:blur(10px);padding:.9rem 1.2rem;border-radius:4px;border-left:3px solid #e8bb55;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);animation:maFloat 6s ease-in-out infinite alternate}
 #ma .ma-badge b{display:block;font-family:var(--serif);font-size:1.15rem;color:#f4efe4}
 #ma .ma-badge small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#a9a89f}
 @keyframes maFloat{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 #ma .ma-pillars{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.4rem 0 1.8rem}
 #ma .ma-pillars span{font-size:.78rem;padding:.5rem .95rem;border:1px solid rgba(92,195,230,.3);border-radius:999px;background:rgba(255,255,255,.04);color:#dcd8cc}
-@media(max-width:900px){#ma .ma-badge{left:3%;bottom:-5%;padding:.65rem .9rem}#ma .ma-badge b{font-size:1rem}#ma .ma-media{margin-bottom:1.5rem}}
-@media(prefers-reduced-motion:reduce){#ma .ma-layer,#ma .ma-tint,#ma .ma-sweep,#ma .ma-lights i,#ma .ma-glint,#ma .ma-badge{animation:none}#ma .ma-frame{transition:none}}
+@media(max-width:900px){#ma .ma-badge{right:3%;bottom:-5%;padding:.65rem .9rem}#ma .ma-badge b{font-size:1rem}#ma .ma-media{margin-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){#ma:not(.ma-motion) .ma-layer,#ma:not(.ma-motion) .ma-tint,#ma:not(.ma-motion) .ma-sweep,#ma:not(.ma-motion) .ma-lights i,#ma:not(.ma-motion) .ma-glint,#ma:not(.ma-motion) .ma-glow,#ma:not(.ma-motion) .ma-badge,#ma:not(.ma-motion) .ma-puzzle,#ma:not(.ma-motion) .pz{animation:none}#ma .ma-frame{transition:none}}
+#ma .ma-badge{display:flex;align-items:center;gap:.9rem}
+#ma .ma-puzzle{width:104px;height:auto;flex:none;overflow:visible}
+#ma .ma-puzzle .pz path{fill:#5cc3e6;stroke:#e8bb55;stroke-width:1.6}
+#ma .ma-puzzle .pz-b path{fill:#e8bb55;stroke:#5cc3e6}
+#ma .ma-puzzle .pz-a{animation:pzA 3.6s cubic-bezier(.65,0,.35,1) infinite}
+#ma .ma-puzzle .pz-b{animation:pzB 3.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes pzA{0%,10%{transform:translateX(-26px) rotate(-8deg)}40%,80%{transform:translateX(0) rotate(0)}100%{transform:translateX(-26px) rotate(-8deg)}}
+@keyframes pzB{0%,10%{transform:translateX(26px) rotate(8deg)}40%,80%{transform:translateX(0) rotate(0)}100%{transform:translateX(26px) rotate(8deg)}}
+#ma .ma-puzzle{filter:drop-shadow(0 0 0 rgba(92,195,230,0));animation:pzGlow 3.6s ease-in-out infinite}
+@keyframes pzGlow{0%,38%{filter:drop-shadow(0 0 0 rgba(92,195,230,0))}48%,70%{filter:drop-shadow(0 0 8px rgba(92,195,230,.9))}100%{filter:drop-shadow(0 0 0 rgba(92,195,230,0))}}
+#ma .ma-motion-btn{position:absolute;left:12px;top:12px;z-index:3;font:600 .68rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .8rem;border-radius:999px;border:1px solid rgba(232,187,85,.6);background:rgba(7,11,22,.85);color:#e8bb55;cursor:pointer;display:none}
+#ma.ma-reduced .ma-motion-btn{display:block}
 @media(max-width:900px){#ma .ma-hero{padding:6rem 1.25rem 2rem}}
 @media(max-width:900px){#ma .ma-hero{grid-template-columns:minmax(0,1fr);padding:6.5rem 1.5rem 2rem;gap:2rem}#ma .ma-media{order:-1;max-width:520px;margin:0 auto;width:100%}}
 #ma .svcs-hero h1,#advisory .svcs-hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f4efe4!important;-webkit-text-fill-color:#f4efe4!important;animation:none!important;opacity:1!important;transform:none!important;text-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -2866,17 +2880,25 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       <a class="btn-gold" href="#ma-cap" onclick="document.getElementById('ma-cap').scrollIntoView({behavior:'smooth'});return false">Explore Our Capabilities</a>
     </div>
     <figure class="ma-media" id="maScene" aria-label="Two executives shaking hands in a glass office overlooking city towers">
+      <button type="button" class="ma-motion-btn" id="maMotionBtn">&#9654; Play animation</button>
       <div class="ma-frame" id="maFrame">
         <div class="ma-layer"></div>
         <!-- Optional real animation: add media/ma/handshake.webm + .mp4 (see CLAUDE.md); it fades in over the still when it plays. -->
         <video id="ma-video" muted loop playsinline preload="none" width="1024" height="1024" aria-hidden="true" data-src-webm="media/ma/handshake.webm" data-src-mp4="media/ma/handshake.mp4"></video>
         <div class="ma-tint"></div>
         <div class="ma-lights" id="maLights"></div>
+        <div class="ma-glow"></div>
         <div class="ma-glint"></div>
         <div class="ma-sweep"></div>
         <div class="ma-vignette"></div>
       </div>
-      <div class="ma-badge"><b>Deal-ready</b><small>Valuation &middot; Diligence &middot; Execution</small></div>
+      <div class="ma-badge">
+        <svg class="ma-puzzle" viewBox="-30 -4 140 48" aria-hidden="true">
+          <g class="pz pz-a"><path d="M0 0H40V12A8 8 0 1 1 40 28V40H0Z"/></g>
+          <g class="pz pz-b"><path d="M40 0H80V40H40V28A8 8 0 0 0 40 12Z"/></g>
+        </svg>
+        <div><b>Deal-ready</b><small>Valuation &middot; Diligence &middot; Execution</small></div>
+      </div>
     </figure>
   </div>
   <div class="svcs-grid" id="ma-cap">
@@ -4668,6 +4690,18 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
       frame.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)'});
     scene.addEventListener('mouseleave',function(){frame.style.transform=''});
   }
+})();
+</script>
+<script>
+/* M&A hero: if the system has "reduce motion" on, show a button so the visitor can choose to play the animation */
+(function(){
+  var sec=document.getElementById('ma'),btn=document.getElementById('maMotionBtn');
+  if(!sec||!btn)return;
+  var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches; if(!reduced)return;
+  sec.classList.add('ma-reduced');
+  function set(on){sec.classList.toggle('ma-motion',on);btn.innerHTML=on?'&#10073;&#10073; Pause animation':'&#9654; Play animation';try{localStorage.setItem('maMotion',on?'1':'0')}catch(e){}}
+  try{set(localStorage.getItem('maMotion')==='1')}catch(e){set(false)}
+  btn.addEventListener('click',function(){set(!sec.classList.contains('ma-motion'))});
 })();
 </script>
 </body>
