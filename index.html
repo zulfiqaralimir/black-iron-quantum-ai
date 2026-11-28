@@ -575,6 +575,12 @@ footer {
   text-transform: uppercase; color: rgba(90,85,80,0.6);
 }
 
+
+.footer-reg { max-width: 1200px; margin: 0 auto; padding-top: 0.9rem; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.14em; line-height: 1.7; text-transform: uppercase; color: rgba(90,85,80,0.6); }
+.reg-head { max-width: 1200px; margin: 0 auto; padding: 0 3.5rem; }
+.reg-grid { grid-template-columns: repeat(2,1fr); padding-top: 1.5rem; padding-bottom: 5rem; }
+@media(max-width: 900px) { .reg-head { padding: 0 1.5rem; } .reg-grid { grid-template-columns: 1fr; padding-bottom: 3rem; } .footer-reg { padding-left: 0; padding-right: 0; } }
+
 /* ── MOBILE ── */
 .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
 .ham span { display: block; width: 22px; height: 1.5px; background: var(--white); transition: all 0.3s; }
@@ -1505,6 +1511,7 @@ a.ann-slide:hover .ann-cta { text-decoration: underline; }
   .ann-btn { display: none; }
 }
 </style>
+<script src="site-config.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <style>.st-hero{height:640px;background:#02030a}.st-hero iframe{width:100%;height:100%;border:0;display:block}@media(max-width:700px){.st-hero{height:520px}}.hero-old,#hero{display:none!important}</style>
 <style id="typography">
@@ -2766,6 +2773,17 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       <p class="pillar-p">Research is not an end in itself. Every engagement targets deployable infrastructure: live pipelines, agentic systems, and published findings that move markets and inform policy.</p>
     </div>
   </div>
+  <div class="reg-head"><p class="sec-eyebrow">Registrations &amp; Compliance</p></div>
+  <div class="pillars-grid reg-grid">
+    <div class="pillar-card">
+      <div class="pillar-h">PSEB</div>
+      <p class="pillar-p" data-reg="pseb"></p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-h">SECP</div>
+      <p class="pillar-p" data-reg="secp"></p>
+    </div>
+  </div>
 </div>
 
 <!-- ══════════ ENGINEERING TEAM PAGE ══════════ -->
@@ -3144,6 +3162,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
     <p>© 2025 Black Iron Quantum AI (Pvt) Ltd · All Rights Reserved</p>
     <span>Registered · Islamabad, Pakistan · National AI FinTech Winner 2025</span>
   </div>
+  <p class="footer-reg" data-reg="footer"></p>
 </footer>
 
 <script>

@@ -133,6 +133,7 @@
   .note b { font-family: var(--mono); font-weight: 500; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: .3rem; }
 
   footer { padding: 3rem 0 3.5rem; }
+  footer .footer-reg { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; line-height: 1.7; text-transform: uppercase; color: var(--dim); opacity: .8; margin: 0; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
   .disclaimer { max-width: 80ch; margin-top: 1.4rem; font-size: .86rem; color: var(--dim); opacity: .8; }
 
@@ -267,7 +268,11 @@
   <div class="wrap">
     <p class="disclaimer">Claude is a trademark of Anthropic, PBC. Black Iron Quantum AI is a registered member of the Claude Partner Network. This page does not represent Anthropic endorsement, certification, or any partner tier.</p>
   </div>
+  <div class="wrap">
+    <p class="footer-reg" data-reg="footer"></p>
+  </div>
 </footer>
+<script src="../site-config.js" defer></script>
 
 </body>
 </html>
