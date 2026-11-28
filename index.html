@@ -1498,6 +1498,24 @@ a.ann-slide:hover .ann-cta { text-decoration: underline; }
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<style>.st-hero{height:640px;background:#02030a}.st-hero iframe{width:100%;height:100%;border:0;display:block}@media(max-width:700px){.st-hero{height:520px}}.hero-old,#hero{display:none!important}</style>
+<style id="typography">
+/* Typography layer */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-weight:400;font-kerning:normal;font-feature-settings:"kern","liga","calt";line-height:1.7;letter-spacing:.005em}
+h1,h2,h3,.sec-title,.htitle,.about-hero h1,.svcs-hero h1{text-wrap:balance;font-kerning:normal}
+.sec-title,.about-hero h1,.svcs-hero h1{letter-spacing:.015em;line-height:1.02;font-weight:400}
+h1 em,h2 em,.sec-title em,.about-hero h1 em,.svcs-hero h1 em{font-family:'Playfair Display','DM Serif Display',serif;font-style:italic;font-weight:500;letter-spacing:-.01em;
+ background:linear-gradient(100deg,#b07d10 0%,#e8bb55 45%,#1a6b8a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+p,.sec-lead,.pillar-p,.team-desc{text-wrap:pretty;hyphens:auto;max-width:68ch}
+.sec-lead,.about-hero p,.svcs-hero p{font-size:clamp(1.05rem,1.2vw,1.2rem);line-height:1.85;font-weight:400}
+.sec-eyebrow,[class*="eyebrow"],.eye{font-family:'IBM Plex Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.32em;font-size:.68rem}
+.sec-eyebrow::before{content:"";display:inline-block;width:2.2rem;height:1px;background:currentColor;vertical-align:middle;margin-right:.9rem;opacity:.6}
+.sub-card h3,.svc-card h3,.pillar-card h3,.client-card h3{letter-spacing:.04em}
+strong,b{font-weight:700}
+::selection{background:#e8bb55;color:#1a1714}
+@media(max-width:700px){p{max-width:none}.sec-eyebrow::before{width:1.2rem}}
+</style>
 </head>
 <body>
 
@@ -3757,5 +3775,50 @@ em { font-family: var(--serif); font-style: italic; }
 #team .team-line{grid-area:line;margin:.8rem 0}#team .team-desc{grid-area:desc}
 @media(max-width:700px){#team .team-card{grid-template-columns:1fr;grid-template-areas:"role" "photo" "name" "title" "line" "desc";text-align:center}#team .team-role{justify-self:center}#team .team-line{margin:.8rem auto}}
 </style>
+<style id="type-anim">
+@keyframes taWord{from{opacity:0;transform:translateY(.7em) rotateX(-70deg);filter:blur(10px);letter-spacing:.25em}to{opacity:1;transform:none;filter:none;letter-spacing:inherit}}
+@keyframes taShimmer{to{background-position:200% center}}
+@keyframes taRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes taCaret{50%{opacity:0}}
+.ta-w{display:inline-block;opacity:0;transform-origin:50% 100%;white-space:pre;will-change:transform,opacity}
+.ta-go .ta-w{animation:taWord .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*70ms)}
+h1 em,h2 em,.sec-title em{background-size:200% auto;animation:taShimmer 6s linear infinite}
+.sec-eyebrow::before{transform-origin:left;transform:scaleX(0)}
+.ta-go.sec-eyebrow::before,.ta-go .sec-eyebrow::before{animation:taRule 1s .2s cubic-bezier(.22,1,.36,1) forwards}
+.sec-eyebrow.ta-seen::before{animation:taRule 1s .2s cubic-bezier(.22,1,.36,1) forwards}
+@media(prefers-reduced-motion:reduce){.ta-w{opacity:1!important;animation:none!important;transform:none!important}h1 em,h2 em,.sec-title em{animation:none}.sec-eyebrow::before{transform:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var n=0;
+  function split(el){
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+          parts.forEach(function(p){
+            if(!p)return;
+            if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
+            var s=document.createElement('span');s.className='ta-w';s.style.setProperty('--i',n++);s.textContent=p;f.appendChild(s);
+          });
+          c.parentNode.replaceChild(f,c);
+        }else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('ta-w'))walk(c);
+      });
+    })(el);
+  }
+  function init(){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('ta-go','ta-seen');io.unobserve(e.target)}
+    })},{threshold:.2});
+    document.querySelectorAll('.page h1,.page h2,.sec-title,.htitle').forEach(function(el){
+      if(el.dataset.ta)return;el.dataset.ta=1;n=0;split(el);io.observe(el);
+    });
+    document.querySelectorAll('.sec-eyebrow').forEach(function(el){io.observe(el)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body>
 </html>
