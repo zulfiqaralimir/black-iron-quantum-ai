@@ -1,6 +1,13 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* show the remembered page immediately on refresh (no Home flash) */
+(function(){try{var id=decodeURIComponent(location.hash.slice(1))||sessionStorage.getItem('biqPage')||'';
+if(/^[A-Za-z][\w-]*$/.test(id)&&id!=='home'){var st=document.createElement('style');st.id='biq-pre';
+st.textContent='#home.page.active{display:none!important}#'+id+'.page{display:block!important}';document.head.appendChild(st)}}catch(e){}})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="media/logo/BlackIronQuantumAI_Logo_Final.png">
@@ -1937,9 +1944,9 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #ma .ma-stage{position:absolute;inset:0;animation:maDrift 12s ease-in-out infinite alternate;transform-origin:60% 55%}
 #ma .ma-media.playing .ma-stage{animation:none}
 @keyframes maDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2.5%,1%,0)}}
-#ma .ma-brand{position:absolute;left:74.4%;width:22%;bottom:61%;display:flex;flex-direction:column;align-items:center;gap:.25rem;pointer-events:none;text-align:center}
+#ma .ma-brand{position:absolute;left:74.45%;width:22%;bottom:61%;display:flex;flex-direction:column;align-items:center;gap:.25rem;pointer-events:none;text-align:center}
 #ma .ma-brand img{width:17cqw;height:auto;display:block}
-#ma .ma-brand span{font-family:var(--mono);font-size:1.55cqw;letter-spacing:.06em;text-transform:uppercase;color:#0c1324;font-weight:700;white-space:nowrap}
+#ma .ma-brand span{font-family:var(--mono);font-size:1.58cqw;letter-spacing:.06em;padding-left:.06em;text-transform:uppercase;color:#0c1324;font-weight:700;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#ma .ma-stage{animation:none}}
 @media(max-width:900px){#ma .ma-hero{grid-template-columns:minmax(0,1fr);padding:6.5rem 1.5rem 2rem;gap:2rem}#ma .ma-media{order:-1;max-width:520px;margin:0 auto;width:100%}}
 #ma .svcs-hero h1,#advisory .svcs-hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f4efe4!important;-webkit-text-fill-color:#f4efe4!important;animation:none!important;opacity:1!important;transform:none!important;text-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -2977,6 +2984,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 <script>
 /* ── PAGE NAVIGATION ── */
 function showPage(id) {
+  var pre = document.getElementById('biq-pre'); if (pre) pre.remove();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const pg = document.getElementById(id);
   pg.classList.add('active');
@@ -2994,6 +3002,7 @@ function showPage(id) {
     if(!id){try{id=sessionStorage.getItem('biqPage')||''}catch(e){}}
     var el=id&&document.getElementById(id);
     if(el&&el.classList.contains('page')&&!el.classList.contains('active'))showPage(id);
+    else{var pre=document.getElementById('biq-pre');if(pre)pre.remove()}
   }
   /* href="#" links must not wipe the hash after showPage() has set it */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"]');if(a)e.preventDefault()});
