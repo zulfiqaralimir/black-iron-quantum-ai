@@ -4091,5 +4091,28 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   });
 })();
 </script>
+<style id="logo-dl">
+.lg-dl{position:absolute;right:6px;bottom:6px;z-index:5;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .55rem;font:500 .58rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#1a1208;background:linear-gradient(100deg,#e8bb55,#ffe9a8);border:0;border-radius:2px;cursor:pointer;opacity:.0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.client-card:hover .lg-dl,.lg-dl:focus{opacity:1;transform:none}
+@media(hover:none){.lg-dl{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('.client-card').forEach(function(card){
+    var img=card.querySelector('img'),box=img&&img.parentNode;if(!img)return;
+    var b=document.createElement('button');b.type='button';b.className='lg-dl';b.title='Download logo as PNG';b.innerHTML='&#8681; PNG';
+    box.appendChild(b);
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var n=card.querySelector('.client-name'),name=(n?n.textContent:'client').trim().replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');
+      var i=new Image();i.onload=function(){
+        var c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0);
+        c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name+'-Logo.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png');
+      };i.src=img.src;
+    });
+  });
+})();
+</script>
 </body>
 </html>
