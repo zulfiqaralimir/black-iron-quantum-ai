@@ -1992,14 +1992,13 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #ma.ma-reduced .ma-motion-btn{display:block}
 #ma .ma-marq{max-width:1200px;margin:0 auto;padding:1rem 3.5rem 2.5rem}
 #ma .ma-marq-t{font:600 .7rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#a9a89f;text-align:center;margin:0 0 1.2rem;max-width:none}
-#ma .ma-marq-view{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#ma .ma-marq-view{overflow:hidden;background:#f1eee7;border-radius:10px;padding:.35rem 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 #ma .ma-marq-track{display:flex;width:max-content;animation:maMarq 45s linear infinite}
 #ma .ma-marq-view:hover .ma-marq-track{animation-play-state:paused}
 #ma .ma-marq-group{display:flex;gap:1.4rem;padding-right:1.4rem;flex:none}
 #ma .ma-logo{flex:none;width:170px;height:84px;display:flex;align-items:center;justify-content:center;padding:.4rem .8rem}
-#ma .ma-logo img{max-width:100%;max-height:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.78;transition:opacity .3s}
-#ma .ma-logo:hover img{opacity:1}
-#ma .ma-logo img[src*="portrait"]{filter:none;height:100%;width:auto;border-radius:50%;opacity:.9}
+#ma .ma-logo img{max-width:100%;max-height:100%;object-fit:contain;opacity:1}
+#ma .ma-logo img[src*="portrait"]{height:100%;width:auto;border-radius:50%}
 @keyframes maMarq{to{transform:translateX(-50%)}}
 @media(max-width:900px){#ma .ma-marq{padding:.5rem 1.25rem 2rem}#ma .ma-logo{width:140px;height:70px}}
 @media(prefers-reduced-motion:reduce){#ma:not(.ma-motion) .ma-marq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}#ma:not(.ma-motion) .ma-marq-group[aria-hidden]{display:none}#ma:not(.ma-motion) .ma-marq-view{-webkit-mask:none;mask:none}}
@@ -2069,6 +2068,16 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #ma .fc-back li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#5cc3e6}
 @media(hover:none){#ma .ma-flip:hover .fc-inner{transform:none}#ma .ma-flip.flipped .fc-inner{transform:rotateY(180deg)}#ma .fc-hint{content:"Tap for detail"}}
 @media(prefers-reduced-motion:reduce){#ma:not(.ma-motion) .fc-inner{transition:none}}
+#ma .ma-top{height:calc(100vh - 118px);height:calc(100svh - 118px);min-height:540px;display:flex;flex-direction:column}
+#ma .ma-top .ma-hero{flex:1 1 auto;min-height:0;padding-top:.6rem;padding-bottom:.4rem;align-items:center;width:100%}
+#ma .ma-top .ma-media{height:100%;max-height:100%;width:auto;aspect-ratio:1/1;margin:0 0 0 auto;max-width:100%}
+#ma .ma-top .ma-copy h1{font-size:clamp(1.7rem,5.4vh,3.1rem);margin:.1rem 0 .5rem}
+#ma .ma-top .ma-copy .ma-sub{font-size:clamp(.95rem,2.4vh,1.25rem);margin-bottom:.6rem}
+#ma .ma-top .ma-copy p{font-size:clamp(.82rem,2vh,1.02rem);line-height:1.55;margin-bottom:.5rem}
+#ma .ma-top .ma-pillars{margin:.5rem 0 .8rem}
+#ma .ma-top .ma-cta .btn-gold,#ma .ma-top .ma-btn-outline{padding:clamp(.6rem,1.9vh,1rem) 1.4rem}
+#ma .ma-top .ma-band{flex:none;padding-bottom:.5rem}
+@media(max-width:900px){#ma .ma-top{height:auto;min-height:0;display:block}#ma .ma-top .ma-media{height:auto;width:100%;max-width:520px;margin:0 auto}}
 @media(max-width:900px){#ma .ma-hero{grid-template-columns:minmax(0,1fr);padding:6.5rem 1.5rem 2rem;gap:2rem}#ma .ma-media{order:-1;max-width:520px;margin:0 auto;width:100%}}
 #ma .svcs-hero h1,#advisory .svcs-hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f4efe4!important;-webkit-text-fill-color:#f4efe4!important;animation:none!important;opacity:1!important;transform:none!important;text-shadow:0 10px 40px rgba(0,0,0,.6)}
 #ma .svcs-hero h1 em,#advisory .svcs-hero h1 em{background:none!important;color:#e8bb55!important;-webkit-text-fill-color:#e8bb55!important;animation:none!important}
@@ -2948,6 +2957,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 
 <!-- ══════════ M&A ADVISORY PAGE ══════════ -->
 <div id="ma" class="page">
+  <div class="ma-top">
   <div class="ma-hero">
     <canvas class="ma-net" id="maNet" aria-hidden="true"></canvas>
     <div class="ma-copy">
@@ -2995,6 +3005,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       <li style="--i:2"><span class="ma-tl-dot">3</span><span class="ma-tl-name">Diligence</span></li>
       <li style="--i:3"><span class="ma-tl-dot">4</span><span class="ma-tl-name">Closing</span></li>
     </ol>
+  </div>
   </div>
   </div>
   <div class="svcs-grid" id="ma-cap">
