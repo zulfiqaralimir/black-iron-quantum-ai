@@ -1933,6 +1933,14 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #ma .ma-copy .btn-gold{display:inline-block;margin-top:.6rem}
 #ma .ma-media{margin:0;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid rgba(92,195,230,.25);box-shadow:0 24px 60px rgba(0,0,0,.55)}
 #ma .ma-media video{width:100%;height:100%;object-fit:cover;display:block;background:#070b16}
+#ma .ma-media{position:relative}
+#ma .ma-media video{animation:maDrift 18s ease-in-out infinite alternate;transform-origin:60% 55%}
+#ma .ma-media.playing video{animation:none}
+@keyframes maDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.2%,.6%,0)}}
+#ma .ma-brand{position:absolute;left:57%;right:1%;top:24%;display:flex;flex-direction:column;align-items:center;gap:.25rem;pointer-events:none;text-align:center}
+#ma .ma-brand img{width:46%;max-width:130px;height:auto;display:block}
+#ma .ma-brand span{font-family:var(--mono);font-size:clamp(.5rem,1.1vw,.68rem);letter-spacing:.16em;text-transform:uppercase;color:#0c1324;font-weight:700;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#ma .ma-media video{animation:none}}
 @media(max-width:900px){#ma .ma-hero{grid-template-columns:minmax(0,1fr);padding:6.5rem 1.5rem 2rem;gap:2rem}#ma .ma-media{order:-1;max-width:520px;margin:0 auto;width:100%}}
 #ma .svcs-hero h1,#advisory .svcs-hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f4efe4!important;-webkit-text-fill-color:#f4efe4!important;animation:none!important;opacity:1!important;transform:none!important;text-shadow:0 10px 40px rgba(0,0,0,.6)}
 #ma .svcs-hero h1 em,#advisory .svcs-hero h1 em{background:none!important;color:#e8bb55!important;-webkit-text-fill-color:#e8bb55!important;animation:none!important}
@@ -2824,6 +2832,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
     <figure class="ma-media">
       <!-- Replace media/ma/handshake.mp4 / .webm with the final animation (see CLAUDE.md). Until then the poster shows. -->
       <video id="ma-video" muted loop playsinline preload="none" poster="media/logo/Mergers%20and%20Aquisition.jpg" width="1024" height="1024" aria-label="Two executives shaking hands in a glass boardroom, with Mergers &amp; Acquisitions on the wall" data-src-webm="media/ma/handshake.webm" data-src-mp4="media/ma/handshake.mp4"></video>
+      <div class="ma-brand" aria-hidden="true"><img src="media/logo/logo-dark.png" alt=""><span>Black Iron Quantum AI</span></div>
     </figure>
   </div>
   <div class="svcs-grid" id="ma-cap">
@@ -4577,7 +4586,7 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
       var src=document.createElement('source');src.src=v.dataset['src'+t[0].charAt(0).toUpperCase()+t[0].slice(1)];src.type=t[1];v.appendChild(src);
     });
     v.load();
-    v.addEventListener('canplay',function(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})},{once:true});
+    v.addEventListener('canplay',function(){v.parentNode.classList.add('playing');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})},{once:true});
   }
   new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting)load();
