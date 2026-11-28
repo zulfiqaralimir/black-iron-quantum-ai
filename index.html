@@ -3911,5 +3911,43 @@ var orig=window.showPage;window.showPage=function(n){var r=orig.apply(this,argum
 ls.forEach(function(a){var m=(a.getAttribute('onclick')||'').match(/showPage\('(\w+)'\)/);a.classList.toggle('active',!!m&&m[1]===n)});return r};})();
 </script>
 
+<style id="clients-anim">
+@keyframes clIn{from{opacity:0;transform:translateY(50px) scale(.95);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes clSpin{to{--a:360deg}}
+@keyframes clFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes clShine{0%{left:-80%}60%,100%{left:140%}}
+@keyframes clPop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes clPulse{0%{box-shadow:0 0 0 0 rgba(232,187,85,.55)}100%{box-shadow:0 0 0 18px rgba(232,187,85,0)}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.client-card.featured{position:relative;overflow:hidden;isolation:isolate;opacity:0;animation:clIn 1s cubic-bezier(.22,1,.36,1) forwards;animation-play-state:paused}
+.client-card.featured.cl-go{animation-play-state:running}
+.client-card.featured:nth-child(2){animation-delay:.25s}
+.client-card.featured::before{content:"";position:absolute;inset:0;z-index:-1;padding:2px;border-radius:inherit;pointer-events:none;
+ background:conic-gradient(from var(--a),transparent 0 70%,#e8bb55 85%,#1a6b8a 95%,transparent);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:clSpin 5s linear infinite}
+.client-card.featured::after{height:100%!important}
+.client-card.featured .client-name{font-size:clamp(1.4rem,2.4vw,2.1rem);letter-spacing:.02em;line-height:1.15;background:linear-gradient(100deg,currentColor 40%,#b07d10 50%,currentColor 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:taSweep 3s 1s ease-out both}
+.client-card.featured img{animation:clFloat 5s ease-in-out infinite;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.client-card.featured:hover img{transform:scale(1.08) rotate(-2deg);animation-play-state:paused}
+.client-card.featured .client-since{animation:clPulse 2.4s ease-out infinite}
+.client-card.featured .cs-tag{opacity:0;animation:clPop .6s cubic-bezier(.34,1.56,.64,1) forwards;animation-play-state:paused;transition:transform .3s,background .3s,color .3s}
+.client-card.featured.cl-go .cs-tag{animation-play-state:running}
+.client-card.featured .cs-tag:nth-child(1){animation-delay:.7s}.client-card.featured .cs-tag:nth-child(2){animation-delay:.8s}.client-card.featured .cs-tag:nth-child(3){animation-delay:.9s}.client-card.featured .cs-tag:nth-child(4){animation-delay:1s}
+.client-card.featured .cs-tag:hover{transform:translateY(-4px) scale(1.06);background:var(--amber);color:#fff}
+.client-card.featured .shine{position:absolute;top:0;left:-80%;width:40%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:clShine 4.5s 1.2s ease-in-out infinite}
+.clients-trust-strip .trust-item{position:relative;transition:color .3s,transform .4s cubic-bezier(.22,1,.36,1);animation:clPop .7s cubic-bezier(.34,1.56,.64,1) both}
+.clients-trust-strip .trust-item:nth-child(2){animation-delay:.12s}.clients-trust-strip .trust-item:nth-child(3){animation-delay:.24s}.clients-trust-strip .trust-item:nth-child(4){animation-delay:.36s}
+.clients-trust-strip .trust-item:hover{transform:translateY(-4px);color:var(--amber)}
+@media(prefers-reduced-motion:reduce){.client-card.featured,.client-card.featured *{animation:none!important;opacity:1!important}.client-card.featured::before{display:none}}
+</style>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.client-card.featured');if(!cards.length)return;
+  cards.forEach(function(c){var s=document.createElement('span');s.className='shine';c.appendChild(s)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('cl-go');io.unobserve(e.target)}})},{threshold:.15});
+  cards.forEach(function(c){io.observe(c)});
+})();
+</script>
+
 </body>
 </html>
