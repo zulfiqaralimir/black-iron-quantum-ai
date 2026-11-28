@@ -4284,5 +4284,84 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
   });
 })();
 </script>
+<script>
+(function(){
+  var COMPANY='Black Iron Quantum AI (Private) Limited';
+  var NAMES={team:'Engineering-Team',research:'Research-Team',economics:'Economics-Team'};
+  function load(src){return new Promise(function(r){if(!src)return r(null);var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
+  function wrap(c,t,maxW){var w=(t||'').split(/\s+/),l=[],cur='';w.forEach(function(x){var n=cur?cur+' '+x:x;if(c.measureText(n).width>maxW&&cur){l.push(cur);cur=x}else cur=n});if(cur)l.push(cur);return l}
+  function txt(el,sel){var e=el.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function panel(c,x,y,w,h){var r=c.createLinearGradient(x,y,x,y+h);r.addColorStop(0,'rgba(255,255,255,.08)');r.addColorStop(1,'rgba(255,255,255,.02)');c.fillStyle=r;c.fillRect(x,y,w,h);c.strokeStyle='rgba(232,187,85,.45)';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5)}
+  function avatar(c,im,cx,cy,R,initials){
+    c.save();c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.clip();c.fillStyle='#e8bb55';c.fillRect(cx-R,cy-R,2*R,2*R);
+    if(im){var s=Math.max(2*R/im.width,2*R/im.height),w=im.width*s,h=im.height*s;c.drawImage(im,cx-w/2,cy-R-(h-2*R)*.2,w,h)}
+    else if(initials){c.fillStyle='#b07d10';c.font='700 '+Math.round(R*.7)+'px "Playfair Display",serif';c.textAlign='center';c.textBaseline='middle';c.fillText(initials,cx,cy);c.textBaseline='alphabetic'}
+    c.restore();c.strokeStyle='rgba(232,187,85,.85)';c.lineWidth=3;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();
+  }
+  async function build(pg){
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    var W=1600,P=90,S=2,HEAD=330,FOOT=130,CW=480,CH=640,G=40,H;
+    var eyebrow=txt(pg,'.sec-eyebrow').toUpperCase(),title=txt(pg,'h1');
+    var sub=txt(pg,'.about-hero > p:not(.sec-eyebrow)');
+    var items=[].slice.call(pg.querySelectorAll('.team-card')),cats=[].slice.call(pg.querySelectorAll('.team-cat'));
+    var per=Math.min(3,Math.max(1,items.length));
+    if(cats.length)H=HEAD+cats.length*(300+G)+FOOT;else H=HEAD+Math.ceil(items.length/per)*(CH+G)+FOOT;
+    var cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;var c=cv.getContext('2d');c.scale(S,S);
+    var g=c.createRadialGradient(W/2,0,50,W/2,H*.3,H);g.addColorStop(0,'#14213a');g.addColorStop(.55,'#0a1020');g.addColorStop(1,'#05070d');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    var b=c.createLinearGradient(W*.2,0,W*.8,H*.4);b.addColorStop(0,'rgba(255,236,170,.12)');b.addColorStop(.5,'rgba(255,252,235,.04)');b.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=b;c.fillRect(0,0,W,H);
+    c.textAlign='center';c.fillStyle='#e8bb55';c.font='500 20px "IBM Plex Mono",monospace';c.letterSpacing='6px';c.fillText(eyebrow,W/2,P+30);c.letterSpacing='0px';
+    c.fillStyle='#f4efe4';c.font='500 76px "Playfair Display",serif';c.fillText(title,W/2,P+125);
+    c.fillStyle='rgba(232,187,85,.7)';c.fillRect(W/2-80,P+160,160,2);
+    c.fillStyle='#b9b4a8';c.font='300 22px Manrope,sans-serif';c.fillText(sub,W/2,P+205);
+    c.textAlign='left';
+    if(cats.length){
+      var y=HEAD;
+      for(var k=0;k<cats.length;k++){
+        var el=cats[k],x=P,w=W-2*P,h=300;panel(c,x,y,w,h);
+        c.fillStyle='#e8bb55';c.font='500 17px "IBM Plex Mono",monospace';c.letterSpacing='4px';c.fillText(txt(el,'.tc-eyebrow').toUpperCase(),x+50,y+70);c.letterSpacing='0px';
+        c.fillStyle='#f4efe4';c.font='500 56px "Playfair Display",serif';c.fillText(txt(el,'.tc-name'),x+50,y+140);
+        c.fillStyle='#b9b4a8';c.font='300 22px Manrope,sans-serif';
+        wrap(c,txt(el,'.tc-desc'),620).forEach(function(l,i){c.fillText(l,x+50,y+190+i*30)});
+        var ms=[].slice.call(el.querySelectorAll('.tc-m'));
+        for(var m=0;m<ms.length;m++){
+          var im=await load((ms[m].querySelector('img')||{}).src),cx=x+w-170-(ms.length-1-m)*190,cy=y+120;
+          avatar(c,im,cx,cy,62,'');
+          c.textAlign='center';c.fillStyle='#f4efe4';c.font='500 15px "IBM Plex Mono",monospace';c.fillText(txt(ms[m],'span').toUpperCase().slice(0,30),cx,cy+62+34);c.textAlign='left';
+        }
+        y+=h+G;
+      }
+    }else{
+      for(var n=0;n<items.length;n++){
+        var e2=items[n],col=n%per,row=Math.floor(n/per),inRow=Math.min(per,items.length-row*per);
+        var rowW=inRow*CW+(inRow-1)*G,x0=(W-rowW)/2+col*(CW+G),y0=HEAD+row*(CH+G),cx2=x0+CW/2;
+        panel(c,x0,y0,CW,CH);c.textAlign='center';
+        c.fillStyle='#e8bb55';c.font='500 16px "IBM Plex Mono",monospace';c.letterSpacing='4px';c.fillText(txt(e2,'.team-role').toUpperCase(),cx2,y0+52);c.letterSpacing='0px';
+        var im2=await load((e2.querySelector('.team-photo-in img')||{}).src);
+        avatar(c,im2,cx2,y0+190,105,txt(e2,'.team-initials'));
+        c.textAlign='center';c.fillStyle='#f4efe4';c.font='500 34px "Playfair Display",serif';var ty=y0+360;
+        wrap(c,txt(e2,'.team-name'),CW-60).forEach(function(l){c.fillText(l,cx2,ty);ty+=40});
+        c.fillStyle='#e8bb55';c.font='500 17px "IBM Plex Mono",monospace';c.fillText(txt(e2,'.team-title').toUpperCase().slice(0,44),cx2,ty+8);ty+=30;
+        c.fillStyle='rgba(232,187,85,.5)';c.fillRect(cx2-30,ty,60,1);ty+=34;
+        c.fillStyle='#b9b4a8';c.font='300 19px Manrope,sans-serif';
+        wrap(c,txt(e2,'.team-desc'),CW-70).slice(0,Math.max(1,Math.floor((y0+CH-24-ty)/26))).forEach(function(l){c.fillText(l,cx2,ty);ty+=26});
+        c.textAlign='left';
+      }
+    }
+    c.fillStyle='rgba(232,187,85,.45)';c.fillRect(P,H-FOOT+20,W-2*P,1);
+    c.textAlign='right';c.fillStyle='#e8bb55';c.font='500 24px "Playfair Display",serif';c.fillText(COMPANY,W-P,H-50);c.textAlign='left';
+    return cv;
+  }
+  Object.keys(NAMES).forEach(function(id){
+    var pg=document.getElementById(id),hero=pg&&pg.querySelector('.about-hero');if(!hero)return;
+    var b=document.createElement('button');b.type='button';b.className='cl-dl';b.style.marginTop='1.4rem';b.innerHTML='&#8681;&nbsp; Download PNG';
+    hero.appendChild(b);
+    b.addEventListener('click',async function(){
+      var cv=await build(pg);
+      cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Black-Iron-Quantum-AI-'+NAMES[id]+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png');
+    });
+  });
+})();
+</script>
 </body>
 </html>
