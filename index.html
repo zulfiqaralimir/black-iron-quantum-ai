@@ -1914,7 +1914,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
         <li><a href="#" onclick="showPage('team');return false">Engineering Team</a></li>
         <li class="has-sub2"><a href="#" onclick="showPage('research');return false">Research Team <span class="caret">&#9656;</span></a>
           <ul class="sub sub2">
-            <li><a href="#" onclick="showPage('economics');return false">Economics Team</a></li>
+            <li><a href="#" onclick="showPage('economics');return false">Economic Think Tank</a></li>
           </ul>
         </li>
       </ul>
@@ -1934,7 +1934,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   <a class="mm-head">Teams</a>
   <a class="mm-sub" onclick="showPage('team');closeMenu()">Engineering Team</a>
   <a class="mm-sub" onclick="showPage('research');closeMenu()">Research Team</a>
-  <a class="mm-sub mm-sub2" onclick="showPage('economics');closeMenu()">Economics Team</a>
+  <a class="mm-sub mm-sub2" onclick="showPage('economics');closeMenu()">Economic Think Tank</a>
   <a onclick="showPage('contact');closeMenu()">Contact</a>
 </div>
 
@@ -2590,8 +2590,8 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
         <span class="tc-num">01</span>
         <span class="tc-body">
           <span class="tc-eyebrow">Research Category</span>
-          <span class="tc-name">Economics <em>Team</em></span>
-          <span class="tc-desc">Economic research and analysis within the Group's Research Team.</span>
+          <span class="tc-name">Economic <em>Think Tank</em></span>
+          <span class="tc-desc">Economic research and analysis by the Economic Think Tank within the Group's Research Team.</span>
           <span class="tc-go">View team <b>&rarr;</b></span>
         </span>
         <span class="tc-members" id="tc-members-economics"></span>
@@ -2603,13 +2603,13 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 <!-- ══════════ ECONOMICS TEAM PAGE ══════════ -->
 <div id="economics" class="page">
   <div class="about-hero">
-    <p class="sec-eyebrow">Teams &middot; Research Team &middot; Economics</p>
-    <h1>The <em>Economics</em><br>Team</h1>
+    <p class="sec-eyebrow">Teams &middot; Research Team &middot; Economic Think Tank</p>
+    <h1>The <em>Economic</em><br>Think Tank</h1>
     <p>Part of the Group's Research Team.</p>
   </div>
   <div class="team-wrap">
       <div class="team-card"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-        <div class="team-role">Economics Research Team</div>
+        <div class="team-role">Economic Think Tank</div>
         <div class="team-photo"><span class="t-orbit o1"></span><span class="t-orbit o2"></span><div class="team-photo-in"><img src="media/team/dr-hasnain-abbas-naqvi.jpg" alt="Dr. Hasnain Abbas Naqvi" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;"></div></div>
         <div class="team-name">Dr. Hasnain Abbas Naqvi</div>
         <div class="team-title">Associate Professor</div>
@@ -2617,7 +2617,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
         <p class="team-desc">University of Hafr Al-Batin, Eastern Province, Saudi Arabia</p>
       </div>
       <div class="team-card"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-        <div class="team-role">Economics Research Team</div>
+        <div class="team-role">Economic Think Tank</div>
         <div class="team-photo"><span class="t-orbit o1"></span><span class="t-orbit o2"></span><div class="team-photo-in"><span class="team-initials">AA</span></div></div>
         <div class="team-name">Dr. Ahsan Abbass</div>
         <div class="team-title">Senior Economist</div>
@@ -4295,7 +4295,7 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
 <script>
 (function(){
   var COMPANY='Black Iron Quantum AI (Private) Limited';
-  var NAMES={team:'Engineering-Team',research:'Research-Team',economics:'Economics-Team'};
+  var NAMES={team:'Engineering-Team',research:'Research-Team',economics:'Economic-Think-Tank'};
   function load(src){return new Promise(function(r){if(!src)return r(null);var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
   function wrap(c,t,maxW){var w=(t||'').split(/\s+/),l=[],cur='';w.forEach(function(x){var n=cur?cur+' '+x:x;if(c.measureText(n).width>maxW&&cur){l.push(cur);cur=x}else cur=n});if(cur)l.push(cur);return l}
   function txt(el,sel){var e=el.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
