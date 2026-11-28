@@ -1993,15 +1993,14 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #ma .ma-marq{max-width:1200px;margin:0 auto;padding:1rem 3.5rem 2.5rem}
 #ma .ma-marq-t{font:600 .7rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#a9a89f;text-align:center;margin:0 0 1.2rem;max-width:none}
 #ma .ma-marq-view{overflow:hidden;background:transparent;padding:.2rem 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-#ma .ma-marq-track{display:flex;width:max-content;animation:maMarq 45s linear infinite}
-#ma .ma-marq-view:hover .ma-marq-track{animation-play-state:paused}
+#ma .ma-marq-track{display:flex;width:max-content;will-change:transform}
 #ma .ma-marq-group{display:flex;gap:1.4rem;padding-right:1.4rem;flex:none}
 #ma .ma-logo{flex:none;width:170px;height:84px;display:flex;align-items:center;justify-content:center;padding:.4rem .8rem}
-#ma .ma-logo img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff);image-rendering:auto}
-#ma .ma-logo img[src*="portrait"]{height:100%;width:auto;border-radius:50%}
-@keyframes maMarq{to{transform:translateX(-50%)}}
+#ma .ma-logo img{max-width:100%;max-height:100%;object-fit:contain;}
+#ma .ma-logo img[src*="asad"]{height:100%;width:auto;border-radius:50%}
+@keyframes maMarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(max-width:900px){#ma .ma-marq{padding:.5rem 1.25rem 2rem}#ma .ma-logo{width:140px;height:70px}}
-@media(prefers-reduced-motion:reduce){#ma:not(.ma-motion) .ma-marq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}#ma:not(.ma-motion) .ma-marq-group[aria-hidden]{display:none}#ma:not(.ma-motion) .ma-marq-view{-webkit-mask:none;mask:none}}
+@media(prefers-reduced-motion:reduce){#ma:not(.ma-motion) .ma-marq-track{flex-wrap:wrap;width:auto;justify-content:center}#ma:not(.ma-motion) .ma-marq-group[aria-hidden]{display:none}#ma:not(.ma-motion) .ma-marq-view{-webkit-mask:none;mask:none}}
 #ma .ma-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.6rem}
 #ma .ma-cta .btn-gold{margin-top:0}
 #ma .ma-btn-outline{display:inline-block;padding:1rem 1.6rem;border:1.5px solid #e8bb55;color:#e8bb55;background:transparent;font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
@@ -2041,7 +2040,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 @media(max-width:900px){#ma .ma-band{grid-template-columns:minmax(0,1fr);padding:0 1.25rem 1.5rem;gap:1.2rem}#ma .ma-band .ma-marq-t{text-align:center}#ma .ma-copy h1{font-size:clamp(1.9rem,6.2vw,3rem)}}
 #ma .ma-band{grid-template-columns:minmax(0,1fr);gap:.5rem;padding:0 3.5rem .8rem}
 #ma .ma-band .ma-marq-t{text-align:center;margin-bottom:.3rem}
-#ma .ma-band .ma-logo{width:150px;height:54px;padding:.2rem .6rem}
+#ma .ma-band .ma-logo{width:190px;height:70px;padding:.2rem .5rem}
 #ma .ma-band .ma-tl{max-width:760px;width:100%;margin:0 auto}
 #ma .ma-band .ma-tl-dot{width:32px;height:32px;font-size:.78rem}
 #ma .ma-band .ma-tl-list::before,#ma .ma-band .ma-tl-list::after{top:15px}
@@ -2619,7 +2618,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
           <div style="display:flex; flex-direction:row; gap:3rem; align-items:center; width:100%;">
 
             <div style="flex-shrink:0; width:180px; height:180px; border:2px solid rgba(176,125,16,0.3); background:rgba(176,125,16,0.04); display:flex; align-items:center; justify-content:center; padding:1rem; position:relative;">
-              <img src="media/clients/wellserve-transparent.png" data-dl="media/clients/wellserve-transparent.png" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Well Serve Petroleum Services Private Limited">
+              <img src="media/ma/logos/wellserve.png" data-dl="media/ma/logos/wellserve.png" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Well Serve Petroleum Services Private Limited">
               <span class="client-since">Client</span>
             </div>
 
@@ -2644,7 +2643,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
           <div style="display:flex; flex-direction:row; gap:3rem; align-items:center; width:100%;">
 
             <div class="logo-wide" style="flex-shrink:0; width:180px; height:180px; border:2px solid rgba(176,125,16,0.3); background:rgba(176,125,16,0.04); display:flex; align-items:center; justify-content:center; padding:1rem; position:relative;">
-              <img src="media/clients/supernova-light.png" data-dl="media/clients/supernova-transparent.png" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Super Nova School System">
+              <img src="media/clients/supernova-light.png" data-dl="media/ma/logos/supernova.png" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Super Nova School System">
               <span class="client-since">Client</span>
             </div>
 
@@ -2849,7 +2848,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   <div class="eco-wrap">
     <div class="eco-card">
       <span class="eco-orb o1"></span><span class="eco-orb o2"></span><span class="eco-grid"></span>
-      <div class="eco-logo"><img src="media/ecosystem/nic-islamabad-light.png" data-dl="media/ecosystem/nic-islamabad-transparent.png" alt="National Incubation Center Islamabad"></div>
+      <div class="eco-logo"><img src="media/ecosystem/nic-islamabad-light.png" data-dl="media/ma/logos/nic.png" alt="National Incubation Center Islamabad"></div>
       <div class="eco-body">
         <span class="eco-badge">Incubated Startup</span>
         <div class="eco-name">NIC <em>Islamabad</em></div>
@@ -2996,7 +2995,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   <div class="ma-band">
   <div class="ma-marq" aria-label="Our clients and partners">
     <p class="ma-marq-t">Trusted by clients &amp; partners</p>
-    <div class="ma-marq-view"><div class="ma-marq-track"><div class="ma-marq-group"><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div></div><div class="ma-marq-group" aria-hidden="true"><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/wellserve-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ecosystem/nic-islamabad-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/supernova-transparent.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/clients/dr-asad-zaman-portrait.png" alt="" loading="lazy"></div></div></div></div>
+    <div class="ma-marq-view"><div class="ma-marq-track"><div class="ma-marq-group"><div class="ma-logo"><img src="media/ma/logos/wellserve.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/nic.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/supernova.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/asad.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/wellserve.png" alt="Well Serve" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/nic.png" alt="National Incubation Center Islamabad" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/supernova.png" alt="Super Nova School System" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/asad.png" alt="Professor Dr. Asad Zaman" loading="lazy"></div></div><div class="ma-marq-group" aria-hidden="true"><div class="ma-logo"><img src="media/ma/logos/wellserve.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/nic.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/supernova.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/asad.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/wellserve.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/nic.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/supernova.png" alt="" loading="lazy"></div><div class="ma-logo"><img src="media/ma/logos/asad.png" alt="" loading="lazy"></div></div></div></div>
   </div>
   <div class="ma-tl" aria-label="Our deal process: Screening, Valuation, Diligence, Closing">
     <ol class="ma-tl-list">
@@ -4858,6 +4857,25 @@ document.addEventListener('click',function(e){var c=e.target.closest&&e.target.c
     for(var i=0;i<26;i++){var a=Math.random()*6.283,v=2+Math.random()*4.5;
       sp.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,r:1.2+Math.random()*2.2,l:1,c:Math.random()<.25?'#fff3c4':'#e8bb55'})}
     if(!raf)raf=requestAnimationFrame(loop)},true);
+})();
+</script>
+<script>
+/* M&A logo strip: scroll in whole-pixel steps so the logos stay sharp while moving */
+(function(){
+  var sec=document.getElementById('ma'),view=document.querySelector('#ma .ma-marq-view'),tr=document.querySelector('#ma .ma-marq-track');
+  if(!sec||!view||!tr)return;
+  var off=0,last=0,raf=0,hover=false,SPEED=34;
+  view.addEventListener('mouseenter',function(){hover=true});view.addEventListener('mouseleave',function(){hover=false});
+  function still(){return matchMedia('(prefers-reduced-motion:reduce)').matches&&!sec.classList.contains('ma-motion')}
+  function step(t){
+    raf=0;if(!sec.classList.contains('active')||document.hidden)return;
+    if(still()){tr.style.transform='';return}
+    var dt=last?Math.min(t-last,60):16;last=t;
+    if(!hover){var half=tr.scrollWidth/2;off+=SPEED*dt/1000;if(half&&off>=half)off-=half;tr.style.transform='translate3d('+(-Math.round(off))+'px,0,0)'}
+    raf=requestAnimationFrame(step)}
+  function kick(){last=0;if(!raf)raf=requestAnimationFrame(step)}
+  new MutationObserver(kick).observe(sec,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',kick);kick();
 })();
 </script>
 </body>
