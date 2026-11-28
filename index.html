@@ -1871,6 +1871,31 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 @media(max-width:760px){.team-cat{grid-template-columns:1fr;padding:2rem 1.6rem!important}.tc-num{font-size:6rem}}
 @media(prefers-reduced-motion:reduce){.team-cat,.tc-m,.tc-m i{animation:none!important;opacity:1!important}.team-cat::after,.tc-grid,.tc-orb{animation:none}}
 </style>
+<style id="teams-cinema">
+#team,#research,#economics{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#14213a 0%,#0a1020 55%,#05070d 100%)}
+#team .about-hero,#research .about-hero,#economics .about-hero{position:relative;overflow:hidden}
+#research .about-hero::before,#economics .about-hero::before,#team .about-hero::before{content:"";position:absolute;inset:-30% -10%;z-index:-1;pointer-events:none;filter:blur(26px);
+ background:conic-gradient(from 200deg at 50% -10%,transparent 0 30%,rgba(255,236,170,.16) 35%,rgba(255,252,235,.22) 37%,rgba(255,226,140,.10) 40%,transparent 44%,rgba(190,235,255,.12) 56%,rgba(255,236,170,.08) 60%,transparent 66%);animation:cnSweep 22s ease-in-out infinite alternate}
+#research .about-hero::after,#economics .about-hero::after{content:"";display:block;width:160px;height:2px;margin:1.6rem auto 0;background:linear-gradient(90deg,transparent,#e8bb55,transparent);animation:taRule 1.4s .4s cubic-bezier(.22,1,.36,1) both;transform-origin:center}
+#research .about-hero h1,#economics .about-hero h1,#team .about-hero h1{color:#f4efe4;letter-spacing:.03em;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#research .about-hero p,#economics .about-hero p{color:#b9b4a8;margin-left:auto;margin-right:auto}
+#research .about-hero,#economics .about-hero{text-align:center;padding-top:7.5rem;padding-bottom:1rem}
+#research .sec-eyebrow,#economics .sec-eyebrow{color:#e8bb55;justify-content:center}
+/* letterbox bars that slide in on page enter */
+#research::before,#research::after,#economics::before,#economics::after,#team::before,#team::after{content:"";position:fixed;left:0;right:0;height:3rem;background:#000;z-index:480;pointer-events:none;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+#research::before,#economics::before,#team::before{top:0;transform:translateY(-100%)}
+#research::after,#economics::after,#team::after{bottom:0;transform:translateY(100%)}
+.page.active#research::before,.page.active#economics::before,.page.active#team::before{animation:cnBar 1.6s .3s cubic-bezier(.22,1,.36,1) forwards}
+.page.active#research::after,.page.active#economics::after,.page.active#team::after{animation:cnBarB 1.6s .3s cubic-bezier(.22,1,.36,1) forwards}
+/* team cards: dark glass + gold light edge */
+#economics .team-card,#team .team-card{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;border:1px solid rgba(232,187,85,.3)!important;backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)!important}
+#economics .team-card *,#team .team-card *{color:#e9e4d8}
+#economics .team-card .team-role,#team .team-card .team-role{color:#e8bb55!important}
+#economics .team-card .team-name,#team .team-card .team-name{color:#f4efe4!important;font-family:var(--serif)}
+#economics .team-card .team-title,#team .team-card .team-title{color:#e8bb55!important}
+#economics .team-card .team-desc,#team .team-card .team-desc{color:#b9b4a8!important}
+@media(prefers-reduced-motion:reduce){#research::before,#research::after,#economics::before,#economics::after,#team::before,#team::after{display:none}#research .about-hero::before,#economics .about-hero::before,#team .about-hero::before{animation:none}}
+</style>
 </head>
 <body>
 
