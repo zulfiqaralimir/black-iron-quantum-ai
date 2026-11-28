@@ -4618,5 +4618,23 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
   })},{threshold:.25}).observe(v);
 })();
 </script>
+<script>
+/* M&A hero: fit the brand name to the exact width of the "ACQUISITIONS" line on the glass, whatever font renders */
+(function(){
+  var fig=document.querySelector('#ma .ma-media'); if(!fig)return;
+  var name=fig.querySelector('.ma-brand span'); if(!name)return;
+  function fit(){
+    var w=fig.clientWidth; if(!w)return;
+    name.style.fontSize='10px'; name.style.letterSpacing='0'; name.style.paddingLeft='0';
+    var base=name.getBoundingClientRect().width; if(!base)return;
+    var target=w*0.217;                      /* ACQUISITIONS spans 764-986 of 1024px */
+    name.style.fontSize=(10*target/base)+'px';
+  }
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(fig);
+  window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
 </body>
 </html>
