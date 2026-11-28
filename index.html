@@ -4426,5 +4426,43 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
   });
 })();
 </script>
+<script>
+(function(){
+  var pg=document.getElementById('ecosystem'),hero=pg&&pg.querySelector('.about-hero');if(!hero)return;
+  var COMPANY='Black Iron Quantum AI (Private) Limited';
+  function load(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
+  function wrap(c,t,maxW){var w=(t||'').split(/\s+/),l=[],cur='';w.forEach(function(x){var n=cur?cur+' '+x:x;if(c.measureText(n).width>maxW&&cur){l.push(cur);cur=x}else cur=n});if(cur)l.push(cur);return l}
+  function txt(sel){var e=pg.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  var b=document.createElement('button');b.type='button';b.className='cl-dl';b.style.marginTop='1.4rem';b.innerHTML='&#8681;&nbsp; Download PNG';hero.appendChild(b);
+  b.addEventListener('click',async function(){
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    var W=1600,H=1000,P=90,S=2;
+    var cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;var c=cv.getContext('2d');c.scale(S,S);
+    var g=c.createRadialGradient(W/2,0,50,W/2,H*.3,H);g.addColorStop(0,'#14213a');g.addColorStop(.55,'#0a1020');g.addColorStop(1,'#05070d');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    var bm=c.createLinearGradient(W*.2,0,W*.8,H*.4);bm.addColorStop(0,'rgba(255,236,170,.12)');bm.addColorStop(.5,'rgba(255,252,235,.04)');bm.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=bm;c.fillRect(0,0,W,H);
+    c.textAlign='center';c.fillStyle='#e8bb55';c.font='500 20px "IBM Plex Mono",monospace';c.letterSpacing='6px';c.fillText(txt('.sec-eyebrow').toUpperCase(),W/2,P+30);c.letterSpacing='0px';
+    c.fillStyle='#f4efe4';c.font='500 76px "Playfair Display",serif';c.fillText('Incubation & Ecosystem',W/2,P+125);
+    c.fillStyle='rgba(232,187,85,.7)';c.fillRect(W/2-80,P+160,160,2);
+    c.fillStyle='#b9b4a8';c.font='300 22px Manrope,sans-serif';c.fillText(txt('.about-hero > p:not(.sec-eyebrow)'),W/2,P+205);
+    c.textAlign='left';
+    var x=P,y=330,w=W-2*P,h=470;
+    var r=c.createLinearGradient(x,y,x,y+h);r.addColorStop(0,'rgba(255,255,255,.08)');r.addColorStop(1,'rgba(255,255,255,.02)');
+    c.fillStyle=r;c.fillRect(x,y,w,h);c.strokeStyle='rgba(232,187,85,.5)';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5);
+    var im=await load(pg.querySelector('.eco-logo img').src);
+    if(im){var bw=380,bh=330,s=Math.min(bw/im.width,bh/im.height),iw=im.width*s,ih=im.height*s;c.drawImage(im,x+60+(bw-iw)/2,y+(h-ih)/2,iw,ih)}
+    var tx=x+520,tw=w-520-60;
+    c.fillStyle='#e8bb55';c.font='500 17px "IBM Plex Mono",monospace';c.letterSpacing='4px';
+    var badge=txt('.eco-badge').toUpperCase();c.strokeStyle='rgba(232,187,85,.5)';c.strokeRect(tx,y+60,c.measureText(badge).width+36,40);c.fillText(badge,tx+18,y+86);c.letterSpacing='0px';
+    c.fillStyle='#f4efe4';c.font='500 78px "Playfair Display",serif';c.fillText(txt('.eco-name'),tx,y+190);
+    c.fillStyle='#e8bb55';c.font='500 20px "IBM Plex Mono",monospace';c.letterSpacing='3px';c.fillText(txt('.eco-sub').toUpperCase(),tx,y+240);c.letterSpacing='0px';
+    c.fillStyle='#b9b4a8';c.font='300 24px Manrope,sans-serif';
+    wrap(c,txt('.eco-desc'),tw).forEach(function(l,i){c.fillText(l,tx,y+305+i*36)});
+    c.fillStyle='rgba(232,187,85,.45)';c.fillRect(P,H-110,W-2*P,1);
+    c.textAlign='right';c.fillStyle='#e8bb55';c.font='500 24px "Playfair Display",serif';c.fillText(COMPANY,W-P,H-50);
+    cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Black-Iron-Quantum-AI-Incubation-Ecosystem.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png');
+  });
+})();
+</script>
 </body>
 </html>
