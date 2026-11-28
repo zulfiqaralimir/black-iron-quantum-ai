@@ -4038,5 +4038,58 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 .nav-pill{box-shadow:0 0 0 1px rgba(255,226,140,.5),0 6px 22px rgba(232,187,85,.35),inset 0 1px 0 rgba(255,255,255,.7)}
 .clients-section .cn-light{background:conic-gradient(from 200deg at 50% -10%,transparent 0 30%,rgba(255,236,170,.16) 35%,rgba(255,252,235,.22) 37%,rgba(255,226,140,.10) 40%,transparent 44%,rgba(190,235,255,.12) 56%,rgba(255,236,170,.08) 60%,transparent 66%)}
 </style>
+<style id="clients-png">
+.cl-dl{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 1.6rem;padding:.8rem 1.5rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#1a1208;background:linear-gradient(100deg,#e8bb55,#ffe9a8 50%,#e8bb55);border:0;cursor:pointer;border-radius:2px;box-shadow:0 8px 24px rgba(232,187,85,.3);transition:transform .3s,box-shadow .3s}
+.cl-dl:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,187,85,.5)}
+</style>
+<script>
+(function(){
+  var sec=document.querySelector('.clients-section'),list=document.querySelector('.client-cards');
+  if(!sec||!list)return;
+  var btn=document.createElement('button');btn.type='button';btn.className='cl-dl';btn.innerHTML='&#8681;&nbsp; Download Clients (PNG)';
+  list.parentNode.insertBefore(btn,list);
+  function load(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+  function wrap(c,t,maxW){var w=t.split(/\s+/),l=[],cur='';w.forEach(function(x){var n=cur?cur+' '+x:x;if(c.measureText(n).width>maxW&&cur){l.push(cur);cur=x}else cur=n});if(cur)l.push(cur);return l}
+  btn.addEventListener('click',async function(){
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    var cards=[].slice.call(document.querySelectorAll('.client-card')),S=2,W=1600,P=90,CH=250,GAP=34,HEAD=250,FOOT=130;
+    var H=HEAD+cards.length*(CH+GAP)+FOOT;
+    var cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;var c=cv.getContext('2d');c.scale(S,S);
+    var g=c.createRadialGradient(W/2,0,50,W/2,H*.3,H);g.addColorStop(0,'#14213a');g.addColorStop(.55,'#0a1020');g.addColorStop(1,'#05070d');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    // light beam
+    var b=c.createLinearGradient(W*.2,0,W*.8,H*.5);b.addColorStop(0,'rgba(255,236,170,.10)');b.addColorStop(.5,'rgba(255,252,235,.04)');b.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=b;c.fillRect(0,0,W,H);
+    // header
+    c.textBaseline='alphabetic';c.fillStyle='#e8bb55';c.font='500 20px "IBM Plex Mono",monospace';
+    c.letterSpacing='6px';c.fillText('TRUSTED CLIENTS',P,P+30);c.letterSpacing='0px';
+    c.fillStyle='#f4efe4';c.font='500 68px "Playfair Display",serif';c.fillText('Clients & Partners',P,P+110);
+    c.fillStyle='rgba(232,187,85,.6)';c.fillRect(P,P+140,160,2);
+    var y=HEAD;
+    for(var k=0;k<cards.length;k++){
+      var el=cards[k],x=P,w=W-2*P;
+      var r=c.createLinearGradient(x,y,x,y+CH);r.addColorStop(0,'rgba(255,255,255,.07)');r.addColorStop(1,'rgba(255,255,255,.02)');
+      c.fillStyle=r;c.fillRect(x,y,w,CH);c.strokeStyle='rgba(232,187,85,.35)';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,CH-1.5);
+      var im=el.querySelector('img'),img=im?await load(im.src):null;
+      var wide=!!el.querySelector('.logo-wide')&&(im&&/supernova|zaman/i.test(im.src)),pw=wide?400:210,ph=190,px=x+30,py=y+30;
+      c.fillStyle='#fff';c.fillRect(px,py,pw,ph);
+      if(img){var s=Math.min((pw-24)/img.width,(ph-24)/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
+      var tx=px+pw+44,tw=x+w-30-tx;
+      var q=function(s){var e=el.querySelector(s);return e?e.textContent.trim():''};
+      c.fillStyle='#e8bb55';c.font='500 17px "IBM Plex Mono",monospace';c.letterSpacing='3px';c.fillText(q('.client-type-badge').toUpperCase(),tx,y+60);c.letterSpacing='0px';
+      c.fillStyle='#f4efe4';c.font='500 38px "Playfair Display",serif';
+      var nl=wrap(c,q('.client-name'),tw),ty=y+108;nl.forEach(function(l){c.fillText(l,tx,ty);ty+=44});
+      var loc=q('.client-location');if(loc){c.fillStyle='#e8bb55';c.font='400 20px Manrope,sans-serif';c.fillText(loc,tx,ty-4);ty+=30}
+      c.fillStyle='#b9b4a8';c.font='300 20px Manrope,sans-serif';
+      wrap(c,q('.client-desc'),tw).slice(0,Math.max(1,Math.floor((y+CH-24-ty)/28))).forEach(function(l){c.fillText(l,tx,ty);ty+=28});
+      y+=CH+GAP;
+    }
+    // footer, bottom right
+    c.fillStyle='rgba(232,187,85,.45)';c.fillRect(P,H-FOOT+20,W-2*P,1);
+    c.textAlign='right';c.fillStyle='#e8bb55';c.font='500 24px "Playfair Display",serif';
+    c.fillText('Black Iron Quantum AI (Private) Limited',W-P,H-50);c.textAlign='left';
+    cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Black-Iron-Quantum-AI-Our-Clients.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png');
+  });
+})();
+</script>
 </body>
 </html>
