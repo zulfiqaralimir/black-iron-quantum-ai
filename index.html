@@ -1806,6 +1806,36 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 .clients-section .client-card:has(img[src*="zaman"]) .logo-wide{width:200px!important;height:240px!important}
 .clients-section .client-card.featured img{animation:clFloat 6s ease-in-out infinite}
 </style>
+<style id="teams-menu">
+.nav-links li{position:relative}
+.nav-links .caret{font-size:.7em;opacity:.7;margin-left:.2rem}
+.nav-links .sub{position:absolute;top:100%;left:-1rem;min-width:230px;list-style:none;padding:.6rem 0;margin-top:.9rem;display:block;
+ background:rgba(7,11,22,.96);backdrop-filter:blur(16px);border:1px solid rgba(232,187,85,.28);box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+ opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1),visibility .3s;z-index:600}
+.nav-links .sub::before{content:"";position:absolute;left:0;right:0;top:-1rem;height:1rem}
+.nav-links .sub::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#e8bb55,transparent)}
+.nav-links li.has-sub:hover>.sub,.nav-links li.has-sub:focus-within>.sub,.nav-links li.has-sub2:hover>.sub2,.nav-links li.has-sub2:focus-within>.sub2{opacity:1;visibility:visible;transform:none}
+.nav-links .sub li{width:100%}
+.nav-links .sub a{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.3rem;white-space:nowrap;opacity:1!important;transform:none!important;animation:none!important;letter-spacing:.1em;font-size:.78rem}
+.nav-links .sub a::after{display:none}
+.nav-links .sub a:hover{background:linear-gradient(90deg,rgba(232,187,85,.16),transparent);letter-spacing:.14em;padding-left:1.7rem;color:var(--amber)}
+.nav-links .sub2{top:-.6rem;left:100%;margin-top:0;margin-left:.4rem}
+.nav-links .sub2::before{left:-.5rem;right:auto;top:0;bottom:0;width:.5rem;height:auto}
+.nav-links li.has-sub.active>a{color:var(--amber)}
+.mobile-menu .mm-head{color:var(--amber)!important;font-size:.7rem!important;letter-spacing:.4em!important;cursor:default!important;margin-top:.4rem}
+.mobile-menu .mm-sub{padding-left:1.2rem;border-left:1px solid rgba(232,187,85,.35)}
+.mobile-menu .mm-sub2{padding-left:2.4rem}
+.mobile-menu.open a:nth-child(7){animation-delay:.47s}.mobile-menu.open a:nth-child(8){animation-delay:.54s}.mobile-menu.open a:nth-child(9){animation-delay:.61s}
+.team-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:1.6rem;justify-content:center;padding:2rem 1.5rem 4rem}
+.team-cat{position:relative;display:flex;flex-direction:column;gap:.7rem;padding:2rem 2rem 1.8rem;text-decoration:none;color:var(--white);overflow:hidden;
+ background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(232,187,85,.25);box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .4s}
+.team-cat::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;pointer-events:none;transform:skewX(-20deg);background:linear-gradient(100deg,transparent,rgba(255,240,190,.3),rgba(255,252,235,.7) 50%,rgba(190,235,255,.25),transparent);transition:left .9s cubic-bezier(.22,1,.36,1)}
+.team-cat:hover::before{left:140%}
+.team-cat:hover{transform:translateY(-6px);border-color:#e8bb55;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 50px rgba(232,187,85,.18)}
+.tc-eyebrow{font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+.tc-name{font-family:var(--serif);font-size:1.9rem;line-height:1.15}
+.tc-go{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white-dim)}
+</style>
 </head>
 <body>
 
@@ -1819,7 +1849,16 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
     <li><a href="#" onclick="showPage('about')">About</a></li>
     <li><a href="#" onclick="showPage('services')">Services</a></li>
     <li><a href="#" onclick="goClients();return false">Our Clients</a></li>
-    <li><a href="#" onclick="showPage('team')">Engineering Team</a></li>
+    <li class="has-sub" id="nav-teams"><a href="#" onclick="showPage('team');return false">Teams <span class="caret">&#9662;</span></a>
+      <ul class="sub">
+        <li><a href="#" onclick="showPage('team');return false">Engineering Team</a></li>
+        <li class="has-sub2"><a href="#" onclick="showPage('research');return false">Research Team <span class="caret">&#9656;</span></a>
+          <ul class="sub sub2">
+            <li><a href="#" onclick="showPage('economics');return false">Economics Team</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
     <li><a href="#" onclick="showPage('contact')">Contact</a></li>
   </ul>
   <a class="nav-pill" href="#" onclick="showPage('contact')">Engage</a>
@@ -1832,7 +1871,10 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   <a onclick="showPage('about');closeMenu()">About</a>
   <a onclick="showPage('services');closeMenu()">Services</a>
   <a onclick="goClients();closeMenu()">Our Clients</a>
-  <a onclick="showPage('team');closeMenu()">Engineering Team</a>
+  <a class="mm-head">Teams</a>
+  <a class="mm-sub" onclick="showPage('team');closeMenu()">Engineering Team</a>
+  <a class="mm-sub" onclick="showPage('research');closeMenu()">Research Team</a>
+  <a class="mm-sub mm-sub2" onclick="showPage('economics');closeMenu()">Economics Team</a>
   <a onclick="showPage('contact');closeMenu()">Contact</a>
 </div>
 
@@ -2472,6 +2514,33 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
         <p class="team-desc">Leads research and architecture of the Group's AI and quantitative systems, from econometric models to production agentic infrastructure.</p>
       </div>
     </div>
+</div>
+
+<!-- ══════════ RESEARCH TEAM PAGE ══════════ -->
+<div id="research" class="page">
+  <div class="about-hero">
+    <p class="sec-eyebrow">Teams &middot; Research Team</p>
+    <h1>The <em>Research</em><br>Team</h1>
+    <p>Research-grade work across the Group, organised by discipline.</p>
+  </div>
+  <div class="team-wrap">
+    <div class="team-cats">
+      <a class="team-cat" href="#" onclick="showPage('economics');return false">
+        <span class="tc-eyebrow">Research Category</span>
+        <span class="tc-name">Economics Team</span>
+        <span class="tc-go">View team &rarr;</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ECONOMICS TEAM PAGE ══════════ -->
+<div id="economics" class="page">
+  <div class="about-hero">
+    <p class="sec-eyebrow">Teams &middot; Research Team &middot; Economics</p>
+    <h1>The <em>Economics</em><br>Team</h1>
+    <p>Part of the Group's Research Team. Team profiles will be published here.</p>
+  </div>
 </div>
 
 <!-- ══════════ SERVICES PAGE ══════════ -->
@@ -4119,6 +4188,11 @@ ls.forEach(function(a){var m=(a.getAttribute('onclick')||'').match(/showPage\('(
     });
   });
 })();
+</script>
+<script>
+(function(){var t=document.getElementById('nav-teams');if(!t||!window.showPage)return;
+var o=window.showPage;window.showPage=function(n){var r=o.apply(this,arguments);t.classList.toggle('active',n==='team'||n==='research'||n==='economics');
+t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
 </script>
 </body>
 </html>
