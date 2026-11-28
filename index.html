@@ -3949,5 +3949,38 @@ ls.forEach(function(a){var m=(a.getAttribute('onclick')||'').match(/showPage\('(
 })();
 </script>
 
+<style id="clients-cinema">
+.clients-section{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#14213a 0%,#0a1020 55%,#05070d 100%);color:#e9e4d8;padding-top:6.5rem;padding-bottom:6.5rem;isolation:isolate}
+.clients-section::before,.clients-section::after{content:"";position:absolute;left:0;right:0;height:3.2rem;background:#000;z-index:3;pointer-events:none}
+.clients-section::before{top:0;transform:translateY(-100%);animation:cnBar 1.6s .2s cubic-bezier(.22,1,.36,1) forwards}
+.clients-section::after{bottom:0;transform:translateY(100%);animation:cnBarB 1.6s .2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes cnBar{to{transform:translateY(0)}}@keyframes cnBarB{to{transform:translateY(0)}}
+.clients-section .clients-inner{position:relative;z-index:2}
+.clients-section .cn-light{position:absolute;inset:-20%;z-index:1;pointer-events:none;background:conic-gradient(from 200deg at 50% -10%,transparent 0 30%,rgba(232,187,85,.10) 36%,transparent 44%,rgba(26,107,138,.12) 56%,transparent 64%);animation:cnSweep 22s ease-in-out infinite alternate;filter:blur(24px)}
+@keyframes cnSweep{from{transform:rotate(-8deg) scale(1.1)}to{transform:rotate(8deg) scale(1.2)}}
+.clients-section .cn-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:cnGrain 1s steps(4) infinite}
+@keyframes cnGrain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.clients-section .clients-inner::after{content:"";position:fixed;inset:0;pointer-events:none;display:none}
+.clients-section .sec-eyebrow{color:#e8bb55}
+.clients-section .sec-title{color:#f4efe4;background-image:none;-webkit-text-fill-color:currentColor;animation:none;font-weight:400;letter-spacing:.03em}
+.clients-section .clients-header-right{color:#b9b4a8;border-left:1px solid rgba(232,187,85,.35);padding-left:1.4rem;font-weight:300;letter-spacing:.01em}
+.clients-section .client-card.featured{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(232,187,85,.22);backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);color:#e9e4d8}
+.clients-section .client-card.featured:hover{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 60px rgba(232,187,85,.12)}
+.clients-section .client-card .client-name{color:#f4efe4;background-image:none;-webkit-text-fill-color:currentColor;animation:none;font-family:var(--serif);font-weight:500;letter-spacing:.01em}
+.clients-section .client-card .client-location{color:#e8bb55}
+.clients-section .client-card .client-desc{color:#b9b4a8}
+.clients-section .client-type-badge{color:#e8bb55;border-color:rgba(232,187,85,.4);background:rgba(232,187,85,.06)}
+.clients-section .cs-tag{color:#e9e4d8;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.clients-section .client-card.featured img{mix-blend-mode:normal;background:#fff;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:none}
+.clients-section .client-card.featured>div>div:first-child{background:transparent!important;border-color:rgba(232,187,85,.35)!important}
+.clients-section .clients-trust-strip{border-top:1px solid rgba(232,187,85,.25);border-bottom:1px solid rgba(232,187,85,.25)}
+.clients-section .trust-item{color:#d9d3c4;letter-spacing:.28em}
+@media(prefers-reduced-motion:reduce){.clients-section::before,.clients-section::after{transform:none;animation:none}.cn-light,.cn-grain{animation:none}}
+</style>
+<script>
+(function(){var s=document.querySelector('.clients-section');if(!s)return;
+['cn-light','cn-grain'].forEach(function(c){var d=document.createElement('div');d.className=c;s.appendChild(d)});})();
+</script>
+
 </body>
 </html>
