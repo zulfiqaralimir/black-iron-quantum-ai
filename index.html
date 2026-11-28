@@ -1906,19 +1906,23 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   </div>
   <ul class="nav-links">
     <li><a href="#" onclick="showPage('home')">Group</a></li>
-    <li><a href="#" onclick="showPage('about')">About</a></li>
-    <li><a href="#" onclick="showPage('services')">Services</a></li>
-    <li><a href="#" onclick="goClients();return false">Our Clients</a></li>
-    <li class="has-sub" id="nav-teams"><a href="#" onclick="showPage('team');return false">Teams <span class="caret">&#9662;</span></a>
+    <li class="has-sub" id="nav-teams"><a href="#" onclick="showPage('about');return false">About <span class="caret">&#9662;</span></a>
       <ul class="sub">
-        <li><a href="#" onclick="showPage('team');return false">Engineering Team</a></li>
-        <li class="has-sub2"><a href="#" onclick="showPage('research');return false">Research Team <span class="caret">&#9656;</span></a>
+        <li><a href="#" onclick="showPage('about');return false">About Us</a></li>
+        <li class="has-sub2"><a href="#" onclick="showPage('team');return false">Teams <span class="caret">&#9656;</span></a>
           <ul class="sub sub2">
-            <li><a href="#" onclick="showPage('economics');return false">Economic Think Tank</a></li>
+            <li><a href="#" onclick="showPage('team');return false">Engineering Team</a></li>
+            <li class="has-sub2"><a href="#" onclick="showPage('research');return false">Research Team <span class="caret">&#9656;</span></a>
+              <ul class="sub sub2">
+                <li><a href="#" onclick="showPage('economics');return false">Economic Think Tank</a></li>
+              </ul>
+            </li>
           </ul>
         </li>
       </ul>
     </li>
+    <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li><a href="#" onclick="goClients();return false">Our Clients</a></li>
     <li><a href="#" onclick="showPage('contact')">Contact</a></li>
   </ul>
   <a class="nav-pill" href="#" onclick="showPage('contact')">Engage</a>
@@ -1928,13 +1932,13 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
   <a onclick="showPage('home');closeMenu()">Group Home</a>
-  <a onclick="showPage('about');closeMenu()">About</a>
-  <a onclick="showPage('services');closeMenu()">Services</a>
-  <a onclick="goClients();closeMenu()">Our Clients</a>
+  <a onclick="showPage('about');closeMenu()">About Us</a>
   <a class="mm-head">Teams</a>
   <a class="mm-sub" onclick="showPage('team');closeMenu()">Engineering Team</a>
   <a class="mm-sub" onclick="showPage('research');closeMenu()">Research Team</a>
   <a class="mm-sub mm-sub2" onclick="showPage('economics');closeMenu()">Economic Think Tank</a>
+  <a onclick="showPage('services');closeMenu()">Services</a>
+  <a onclick="goClients();closeMenu()">Our Clients</a>
   <a onclick="showPage('contact');closeMenu()">Contact</a>
 </div>
 
@@ -4275,7 +4279,7 @@ ls.forEach(function(a){var m=(a.getAttribute('onclick')||'').match(/showPage\('(
 </script>
 <script>
 (function(){var t=document.getElementById('nav-teams');if(!t||!window.showPage)return;
-var o=window.showPage;window.showPage=function(n){var r=o.apply(this,arguments);t.classList.toggle('active',n==='team'||n==='research'||n==='economics');
+var o=window.showPage;window.showPage=function(n){var r=o.apply(this,arguments);t.classList.toggle('active',n==='about'||n==='team'||n==='research'||n==='economics');
 t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
 </script>
 <script>
