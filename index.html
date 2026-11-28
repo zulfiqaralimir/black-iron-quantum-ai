@@ -739,6 +739,7 @@ footer {
     max-width: 1200px; margin: 0 auto;
     padding: 5rem 3.5rem;
   }
+  #clients { scroll-margin-top: 90px; }
   .clients-header {
     display: flex; align-items: flex-end; justify-content: space-between;
     margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem;
@@ -1528,6 +1529,7 @@ strong,b{font-weight:700}
     <li><a href="#" onclick="showPage('home')">Group</a></li>
     <li><a href="#" onclick="showPage('about')">About</a></li>
     <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li><a href="#" onclick="goClients();return false">Our Clients</a></li>
     <li><a href="#" onclick="showPage('team')">Engineering Team</a></li>
     <li><a href="#" onclick="showPage('contact')">Contact</a></li>
   </ul>
@@ -1540,6 +1542,7 @@ strong,b{font-weight:700}
   <a onclick="showPage('home');closeMenu()">Group Home</a>
   <a onclick="showPage('about');closeMenu()">About</a>
   <a onclick="showPage('services');closeMenu()">Services</a>
+  <a onclick="goClients();closeMenu()">Our Clients</a>
   <a onclick="showPage('team');closeMenu()">Engineering Team</a>
   <a onclick="showPage('contact');closeMenu()">Contact</a>
 </div>
@@ -1996,7 +1999,7 @@ strong,b{font-weight:700}
   <div class="clients-section">
     <div class="clients-inner">
 
-      <div class="clients-header">
+      <div class="clients-header" id="clients">
         <div class="clients-header-left">
           <p class="sec-eyebrow">Trusted Clients</p>
           <h2 class="sec-title">Clients &amp; <em>Partners</em></h2>
@@ -2337,6 +2340,10 @@ function showPage(id) {
   closeMenu();
   setTimeout(initAnimations, 60);
   if (typeof hsVisibilityChange === 'function') hsVisibilityChange(id);
+}
+function goClients() {
+  showPage('home');
+  setTimeout(function(){ var el=document.getElementById('clients'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
 }
 function submitForm() {
   document.getElementById('form-body').style.display = 'none';
@@ -3869,13 +3876,13 @@ a:not(.btn):hover{background-size:100% 1px}
 .nav-pill,.nav-links a,.mobile-menu a{background-image:none}
 .nav-pill:hover{background-image:none}
 .nav-links a{font-weight:500;opacity:0;transform:translateY(-14px);animation:mnDrop .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.15s + var(--k,0)*90ms);transition:color .25s,letter-spacing .45s cubic-bezier(.22,1,.36,1),text-shadow .3s}
-.nav-links li:nth-child(1) a{--k:0}.nav-links li:nth-child(2) a{--k:1}.nav-links li:nth-child(3) a{--k:2}.nav-links li:nth-child(4) a{--k:3}.nav-links li:nth-child(5) a{--k:4}
+.nav-links li:nth-child(1) a{--k:0}.nav-links li:nth-child(2) a{--k:1}.nav-links li:nth-child(3) a{--k:2}.nav-links li:nth-child(4) a{--k:3}.nav-links li:nth-child(5) a{--k:4}.nav-links li:nth-child(6) a{--k:5}
 .nav-links a:hover{letter-spacing:.2em;text-shadow:0 0 14px rgba(232,187,85,.55)}
 .nav-links a::after{height:2px;background:linear-gradient(90deg,#b07d10,#e8bb55,#1a6b8a);transition:width .45s cubic-bezier(.22,1,.36,1)}
 .nav-links a.active{color:var(--amber)}.nav-links a.active::after{width:100%}
 @keyframes mnDrop{to{opacity:1;transform:none}}
 .mobile-menu.open a{opacity:0;transform:translateX(-24px);animation:mnSlide .6s cubic-bezier(.22,1,.36,1) forwards;transition:color .25s,letter-spacing .4s}
-.mobile-menu.open a:nth-child(1){animation-delay:.05s}.mobile-menu.open a:nth-child(2){animation-delay:.12s}.mobile-menu.open a:nth-child(3){animation-delay:.19s}.mobile-menu.open a:nth-child(4){animation-delay:.26s}.mobile-menu.open a:nth-child(5){animation-delay:.33s}
+.mobile-menu.open a:nth-child(1){animation-delay:.05s}.mobile-menu.open a:nth-child(2){animation-delay:.12s}.mobile-menu.open a:nth-child(3){animation-delay:.19s}.mobile-menu.open a:nth-child(4){animation-delay:.26s}.mobile-menu.open a:nth-child(5){animation-delay:.33s}.mobile-menu.open a:nth-child(6){animation-delay:.4s}
 .mobile-menu a:hover{letter-spacing:.3em}
 @keyframes mnSlide{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.nav-links a,.mobile-menu.open a{opacity:1;transform:none;animation:none}}
