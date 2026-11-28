@@ -1839,6 +1839,38 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 <style id="team-initials">
 .team-initials{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--serif);font-size:3.2rem;font-weight:700;letter-spacing:.04em;color:#b07d10;background:radial-gradient(circle at 30% 25%,#fff6dc,#f0dca0 60%,#e8bb55)}
 </style>
+<style id="research-cards">
+.team-cats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))!important;gap:1.8rem!important;max-width:1180px;margin:0 auto;padding:1.5rem 1.5rem 4rem!important;justify-content:stretch!important}
+.team-cat{display:grid!important;grid-template-columns:1.2fr 1fr;align-items:center;gap:2rem;min-height:300px;padding:2.6rem 2.8rem!important;isolation:isolate;opacity:0;animation:rcIn 1s .15s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rcIn{from{opacity:0;transform:translateY(50px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.team-cat::after{content:"";position:absolute;inset:0;z-index:-1;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--a),transparent 0 65%,#e8bb55 82%,#fff3c4 88%,#5cc3e6 94%,transparent);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:clSpin 5s linear infinite}
+.tc-grid{position:absolute;inset:0;z-index:-2;opacity:.35;background-image:linear-gradient(rgba(232,187,85,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(232,187,85,.12) 1px,transparent 1px);background-size:38px 38px;
+ -webkit-mask:radial-gradient(70% 90% at 80% 50%,#000,transparent);mask:radial-gradient(70% 90% at 80% 50%,#000,transparent);animation:rcGrid 14s linear infinite}
+@keyframes rcGrid{to{background-position:38px 38px}}
+.tc-orb{position:absolute;border-radius:50%;filter:blur(40px);z-index:-2;pointer-events:none}
+.tc-orb.o1{width:260px;height:260px;right:-60px;top:-80px;background:rgba(232,187,85,.28);animation:rcDrift 9s ease-in-out infinite alternate}
+.tc-orb.o2{width:220px;height:220px;left:30%;bottom:-100px;background:rgba(92,195,230,.2);animation:rcDrift 11s ease-in-out infinite alternate-reverse}
+@keyframes rcDrift{to{transform:translate(-40px,30px) scale(1.25)}}
+.tc-num{position:absolute;right:2rem;top:.4rem;font-family:var(--display);font-size:9rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(232,187,85,.35);z-index:-1;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.team-cat:hover .tc-num{transform:translateY(8px) scale(1.06);-webkit-text-stroke-color:rgba(232,187,85,.7)}
+.tc-body{display:flex;flex-direction:column;gap:.9rem}
+.tc-name{font-size:clamp(2.2rem,4vw,3.4rem)!important;letter-spacing:.01em}
+.tc-name em{font-style:italic;background:linear-gradient(100deg,#b07d10,#e8bb55 45%,#5cc3e6);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:taShimmer 6s linear infinite}
+.tc-desc{font-size:1rem;line-height:1.7;color:var(--white-dim);max-width:42ch}
+.tc-go{margin-top:.4rem;display:inline-flex;align-items:center;gap:.8rem}
+.tc-go b{display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1);color:var(--amber)}
+.team-cat:hover .tc-go b{transform:translateX(10px)}
+.tc-members{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;align-items:center}
+.tc-m{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;max-width:150px;opacity:0;animation:clPop .8s .6s cubic-bezier(.34,1.56,.64,1) forwards}
+.tc-m i{display:block;width:104px;height:104px;border-radius:50%;overflow:hidden;border:2px solid rgba(232,187,85,.7);box-shadow:0 0 0 6px rgba(232,187,85,.12),0 14px 34px rgba(0,0,0,.5);animation:clFloat 5s ease-in-out infinite;position:relative}
+.tc-m i img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.tc-m span{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+.tc-m small{font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
+@media(max-width:760px){.team-cat{grid-template-columns:1fr;padding:2rem 1.6rem!important}.tc-num{font-size:6rem}}
+@media(prefers-reduced-motion:reduce){.team-cat,.tc-m,.tc-m i{animation:none!important;opacity:1!important}.team-cat::after,.tc-grid,.tc-orb{animation:none}}
+</style>
 </head>
 <body>
 
@@ -2529,9 +2561,15 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
   <div class="team-wrap">
     <div class="team-cats">
       <a class="team-cat" href="#" onclick="showPage('economics');return false">
-        <span class="tc-eyebrow">Research Category</span>
-        <span class="tc-name">Economics Team</span>
-        <span class="tc-go">View team &rarr;</span>
+        <span class="tc-orb o1"></span><span class="tc-orb o2"></span><span class="tc-grid"></span>
+        <span class="tc-num">01</span>
+        <span class="tc-body">
+          <span class="tc-eyebrow">Research Category</span>
+          <span class="tc-name">Economics <em>Team</em></span>
+          <span class="tc-desc">Economic research and analysis within the Group's Research Team.</span>
+          <span class="tc-go">View team <b>&rarr;</b></span>
+        </span>
+        <span class="tc-members" id="tc-members-economics"></span>
       </a>
     </div>
   </div>
@@ -4206,6 +4244,20 @@ ls.forEach(function(a){var m=(a.getAttribute('onclick')||'').match(/showPage\('(
 (function(){var t=document.getElementById('nav-teams');if(!t||!window.showPage)return;
 var o=window.showPage;window.showPage=function(n){var r=o.apply(this,arguments);t.classList.toggle('active',n==='team'||n==='research'||n==='economics');
 t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('tc-members-economics'),pg=document.getElementById('economics');
+  if(!box||!pg)return;
+  pg.querySelectorAll('.team-card').forEach(function(c){
+    var img=c.querySelector('img'),n=c.querySelector('.team-name'),t=c.querySelector('.team-title');if(!n)return;
+    var m=document.createElement('span');m.className='tc-m';
+    m.innerHTML='<i></i><span></span><small></small>';
+    if(img){var im=new Image();im.src=img.getAttribute('src');im.alt=n.textContent;m.querySelector('i').appendChild(im)}
+    m.children[1].textContent=n.textContent.trim();m.children[2].textContent=t?t.textContent.trim():'';
+    box.appendChild(m);
+  });
+})();
 </script>
 </body>
 </html>
