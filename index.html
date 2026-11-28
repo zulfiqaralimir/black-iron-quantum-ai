@@ -2016,7 +2016,7 @@ strong,b{font-weight:700}
           <div style="display:flex; flex-direction:row; gap:3rem; align-items:center; width:100%;">
 
             <div style="flex-shrink:0; width:180px; height:180px; border:2px solid rgba(176,125,16,0.3); background:rgba(176,125,16,0.04); display:flex; align-items:center; justify-content:center; padding:1rem; position:relative;">
-              <img src="media/clients/wellserve-logo.webp" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Well Serve Petroleum Services Private Limited">
+              <img src="media/clients/wellserve-light.png" data-dl="media/clients/wellserve-transparent.png" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Well Serve Petroleum Services Private Limited">
               <span class="client-since">Client</span>
             </div>
 
@@ -2041,7 +2041,7 @@ strong,b{font-weight:700}
           <div style="display:flex; flex-direction:row; gap:3rem; align-items:center; width:100%;">
 
             <div class="logo-wide" style="flex-shrink:0; width:180px; height:180px; border:2px solid rgba(176,125,16,0.3); background:rgba(176,125,16,0.04); display:flex; align-items:center; justify-content:center; padding:1rem; position:relative;">
-              <img src="media/clients/supernova-school-logo.png" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Super Nova School System">
+              <img src="media/clients/supernova-light.png" data-dl="media/clients/supernova-transparent.png" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Super Nova School System">
               <span class="client-since">Client</span>
             </div>
 
@@ -2059,7 +2059,7 @@ strong,b{font-weight:700}
           <div style="display:flex; flex-direction:row; gap:3rem; align-items:center; width:100%;">
 
             <div class="logo-wide" style="flex-shrink:0; width:180px; height:180px; border:2px solid rgba(176,125,16,0.3); background:rgba(176,125,16,0.04); display:flex; align-items:center; justify-content:center; padding:1rem; position:relative;">
-              <img src="media/clients/dr-asad-zaman.jpg" style="mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Professor Dr. Asad Zaman">
+              <img src="media/clients/dr-asad-zaman-portrait.png" data-dl="media/clients/dr-asad-zaman-portrait.png" style="width:100%;height:100%;object-fit:contain;padding:0.8rem;" alt="Professor Dr. Asad Zaman">
               <span class="client-since">Client</span>
             </div>
 
@@ -4070,8 +4070,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       var r=c.createLinearGradient(x,y,x,y+CH);r.addColorStop(0,'rgba(255,255,255,.07)');r.addColorStop(1,'rgba(255,255,255,.02)');
       c.fillStyle=r;c.fillRect(x,y,w,CH);c.strokeStyle='rgba(232,187,85,.35)';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,CH-1.5);
       var im=el.querySelector('img'),img=im?await load(im.src):null;
-      var wide=!!el.querySelector('.logo-wide')&&(im&&/supernova|zaman/i.test(im.src)),pw=wide?400:210,ph=190,px=x+30,py=y+30;
-      c.fillStyle='#fff';c.fillRect(px,py,pw,ph);
+      var wide=!!el.querySelector('.logo-wide')&&(im&&/supernova/i.test(im.src)),pw=wide?400:210,ph=190,px=x+30,py=y+30;
       if(img){var s=Math.min((pw-24)/img.width,(ph-24)/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
       var tx=px+pw+44,tw=x+w-30-tx;
       var q=function(s){var e=el.querySelector(s);return e?e.textContent.trim():''};
@@ -4107,12 +4106,19 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
       var n=card.querySelector('.client-name'),name=(n?n.textContent:'client').trim().replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');
       var i=new Image();i.onload=function(){
         var c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;
-        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0);
+        var x=c.getContext('2d');x.drawImage(i,0,0);
         c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name+'-Logo.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png');
-      };i.src=img.src;
+      };i.src=img.getAttribute('data-dl')||img.src;
     });
   });
 })();
 </script>
+<style id="logo-transparent">
+.clients-section .client-card.featured img{background:transparent!important;box-shadow:none!important;border-radius:0!important;mix-blend-mode:normal!important;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.clients-section .client-card.featured>div>div:first-child{background:transparent!important;border:0!important}
+.clients-section .client-card .logo-wide{width:380px!important}
+.clients-section .client-card:has(img[src*="zaman"]) .logo-wide{width:200px!important;height:200px!important}
+.clients-section .client-card.featured img{animation:clFloat 6s ease-in-out infinite}
+</style>
 </body>
 </html>
