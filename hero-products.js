@@ -310,6 +310,37 @@
       lcd(g,388,110,92,16,m.v.toFixed(1)+' m/s',col);
       mxGraph(g,{x:24,y:154,w:228,h:146},'dist',lt);
       mxGraph(g,{x:260,y:154,w:228,h:146},'speed',lt)}}
+   ,{n:'GRC: GOVERNANCE, RISK & COMPLIANCE',t:'Governance, risk and compliance frameworks, controls and reporting',c:VIOLET,d:function(g,t){
+      glass(g,24,108,232,190,14);lab(g,'RISK MATRIX',38,126,'#b9c8e3',9);
+      var X0=62,Y0=138,CW=36,CH=27;
+      for(var r=0;r<5;r++)for(var c=0;c<5;c++){var v=((4-r)+c)/8,cr=Math.round(47+(255-47)*Math.min(1,v*2)),cg=Math.round(227-(227-61)*Math.max(0,v*2-1)+(196-227)*Math.min(1,v*2)*(v<.5?1:0)),cb=Math.round(138-(138-61)*Math.min(1,v*2));
+        var col=v<.5?'rgb('+Math.round(47+(255-47)*v*2)+','+Math.round(227-(227-196)*v*2)+','+Math.round(138-(138-61)*v*2)+')':'rgb(255,'+Math.round(196-(196-61)*(v-.5)*2)+','+Math.round(61+(90-61)*(v-.5)*2)+')';
+        g.globalAlpha=.35+.25*Math.sin(t*1.1+r+c);fillRR(g,X0+c*CW,Y0+r*CH,CW-4,CH-4,5,col);g.globalAlpha=1}
+      g.save();g.translate(44,Y0+67);g.rotate(-Math.PI/2);lab(g,'LIKELIHOOD',-24,0,'#8fa6cc',8);g.restore();lab(g,'IMPACT',X0+66,Y0+138,'#8fa6cc',8);
+      [[1.2,3.1,'R1'],[3.0,1.4,'R2'],[2.2,2.4,'R3']].forEach(function(k,i){var px=X0+(k[0]+.25*Math.sin(t*.7+i*2))*CW+(CW-4)/2,py=Y0+(k[1]+.2*Math.cos(t*.6+i))*CH+(CH-4)/2;
+        circ(g,px,py,10,null,'rgba(255,255,255,.55)',1.2);sphere(g,px,py,6.5,'#a183ff');g.fillStyle='#ffffff';g.font='700 7px IBM Plex Mono, monospace';g.textAlign='center';g.fillText(k[2],px,py+2.5);g.textAlign='left'});
+      [['GOVERNANCE','POLICIES / ROLES / OVERSIGHT','#a183ff',.82,'ON TRACK'],['RISK','IDENTIFY / ASSESS / MITIGATE','#ff9a4d',.58,'WATCH'],['COMPLIANCE','CONTROLS / AUDIT / REPORTING','#2fe3c8',.91,'COMPLIANT']].forEach(function(it,i){
+        var y=108+i*64,v=it[3]*(.96+.04*Math.sin(t*.9+i*1.7));glass(g,264,y,224,58,12);
+        dial(g,296,y+29,15);donut(g,296,y+29,15,7,[[v,it[2]],[1-v,'rgba(255,255,255,.08)']],-Math.PI/2);
+        g.fillStyle='#e8f0ff';g.font='700 11px IBM Plex Mono, monospace';g.fillText(it[0],328,y+22);lab(g,it[1],328,y+36,'#7f9bc8',7);
+        fillRR(g,328,y+42,86,7,3.5,'rgba(8,14,30,.8)');fillRR(g,328,y+42,86*v,7,3.5,it[2]);
+        fillRR(g,424,y+16,56,20,10,'rgba(8,14,30,.8)');circ(g,435,y+26,3.5,it[2]);g.fillStyle=it[2];g.font='700 7px IBM Plex Mono, monospace';g.fillText(it[4],443,y+29)})}}
+   ,{n:'ERP SOLUTIONS',t:'Enterprise resource planning that connects finance, operations and people',c:BLUE,d:function(g,t){
+      glass(g,24,108,300,190,14);lab(g,'CONNECTED MODULES',38,126,'#b9c8e3',9);
+      var cx=174,cy=208,M=[['FINANCE','#ffc43d'],['SALES','#4aa8ff'],['INVENTORY','#2fe3c8'],['PRODUCTION','#a183ff'],['HR','#ff7a59'],['PURCHASING','#ff5fa8']];
+      var P=M.map(function(m,i){var a=-Math.PI/2+i*Math.PI/3;return [cx+Math.cos(a)*108,cy+Math.sin(a)*62]});
+      P.forEach(function(p,i){ln(g,cx,cy,p[0],p[1],1.6,'rgba(111,180,255,.4)');var f=((t*.7+i*.17)%1);circ(g,cx+(p[0]-cx)*f,cy+(p[1]-cy)*f,2.4,M[i][1]);var f2=((t*.7+i*.17+.5)%1);circ(g,p[0]+(cx-p[0])*f2,p[1]+(cy-p[1])*f2,2,'#e8f4ff')});
+      P.forEach(function(p,i){var w=76;fillRR(g,p[0]-w/2,p[1]-11,w,22,11,'#102245');rr(g,p[0]-w/2,p[1]-11,w,22,11);g.strokeStyle=M[i][1];g.lineWidth=1.6;g.stroke();circ(g,p[0]-w/2+10,p[1],3.5,M[i][1]);
+        g.fillStyle='#e8f0ff';g.font='700 8px IBM Plex Mono, monospace';g.fillText(M[i][0],p[0]-w/2+17,p[1]+3)});
+      dial(g,cx,cy,24);g.fillStyle='#ffffff';g.font='400 26px Bebas Neue, Impact, sans-serif';g.textAlign='center';g.fillText('ERP',cx,cy+9);g.textAlign='left';
+      circ(g,cx,cy,31,null,'rgba(111,180,255,'+(.25+.2*Math.sin(t*2))+')',1.5);
+      glass(g,336,108,152,190,14);lab(g,'ORDER TO CASH',350,126,'#b9c8e3',9);
+      var S=[['ORDER','#4aa8ff'],['DELIVERY','#2fe3c8'],['INVOICE','#ffc43d'],['PAYMENT','#a183ff']],tok=(t*.5)%1,ty=146+tok*(S.length-1)*42;
+      ln(g,368,146,368,146+(S.length-1)*42,2,'rgba(111,180,255,.35)');
+      S.forEach(function(s,i){var y=146+i*42,on=Math.abs(ty-y)<20;
+        circ(g,368,y,on?9:7,null,s[1],on?2.4:1.6);sphere(g,368,y,on?5.5:4.5,s[1]);g.fillStyle=on?'#ffffff':'#cfe0ff';g.font='700 10px IBM Plex Mono, monospace';g.fillText(s[0],386,y+3.5);
+        fillRR(g,386,y+9,86,5,2.5,'rgba(8,14,30,.8)');fillRR(g,386,y+9,86*(.35+.6*Math.abs(Math.sin(t*.6+i*1.3))),5,2.5,s[1])});
+      circ(g,368,ty,4,'#ffffff')}}
   ];
   var fc=document.createElement('canvas');fc.width=4;fc.height=64;var fg=fc.getContext('2d'),fgr=fg.createLinearGradient(0,0,0,64);fgr.addColorStop(0,'#000');fgr.addColorStop(1,'#fff');fg.fillStyle=fgr;fg.fillRect(0,0,4,64);
   var fadeTex=new THREE.CanvasTexture(fc);   /* mirrored copies fade out downward (alpha map) */
@@ -379,7 +410,7 @@
       g.rotation.set(.35,-.5,0);
       return {g:g,tick:function(t){tw.forEach(function(m){var d=m.userData,h=.5+.55*(Math.sin(t*1.1+d.x*.7+d.z*1.1)+1)/2;m.scale.y=h;m.position.y=-.5+h/2});g.rotation.y=-.5+Math.sin(t*.4)*.14}}}
   ];
-  var N=P.length,STEP=Math.PI*2/N,RAD=11,ring=new THREE.Group();root.add(ring);
+  var N=P.length,STEP=Math.PI*2/N,RAD=Math.max(11,N*1.1),ring=new THREE.Group();root.add(ring);ringLine.scale.setScalar(RAD/11);
   var panels=[];
   function drawPanel(p,i,t){
     var g=p.ctx;g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,H);
@@ -387,7 +418,7 @@
     g.strokeStyle='rgba(150,180,220,.55)';g.lineWidth=3;g.strokeRect(2,2,W-4,H-4);
     g.strokeStyle=p.def.c;g.lineWidth=4;g.beginPath();g.moveTo(2,34);g.lineTo(2,2);g.lineTo(34,2);g.moveTo(W-34,H-2);g.lineTo(W-2,H-2);g.lineTo(W-2,H-34);g.stroke();
     g.fillStyle=p.def.c;g.font='700 13px IBM Plex Mono, monospace';g.fillText(('0'+(i+1)).slice(-2)+' / '+('0'+N).slice(-2),24,36);
-    if(p.def.big){g.fillStyle='#b9c8e3';g.font='400 18px Bebas Neue, Impact, sans-serif';g.fillText(p.def.small,24,56);g.fillStyle=p.def.c;g.font='400 48px Bebas Neue, Impact, sans-serif';g.fillText(p.def.big,24,88)}else{g.fillStyle='#f4efe4';g.font='400 40px Bebas Neue, Impact, sans-serif';g.fillText(p.def.n,24,82)}
+    if(p.def.big){g.fillStyle='#b9c8e3';g.font='400 18px Bebas Neue, Impact, sans-serif';g.fillText(p.def.small,24,56);g.fillStyle=p.def.c;g.font='400 48px Bebas Neue, Impact, sans-serif';g.fillText(p.def.big,24,88)}else{g.fillStyle='#f4efe4';var tf=40;g.font='400 '+tf+'px Bebas Neue, Impact, sans-serif';while(g.measureText(p.def.n).width>420&&tf>20){tf-=2;g.font='400 '+tf+'px Bebas Neue, Impact, sans-serif'}g.fillText(p.def.n,24,82)}
     g.fillStyle='rgba(150,180,220,.35)';g.fillRect(24,94,W-48,1);
     g.strokeStyle='rgba(111,180,255,.06)';g.lineWidth=1;for(var gx=0;gx<W;gx+=32){g.beginPath();g.moveTo(gx,100);g.lineTo(gx,H);g.stroke()}for(var gy=100;gy<H;gy+=32){g.beginPath();g.moveTo(0,gy);g.lineTo(W,gy);g.stroke()}
     g.fillStyle='#d6e4ff';g.font='700 11px IBM Plex Mono, monospace';g.textAlign='right';g.fillText('SYS:ONLINE  LAT '+(8+Math.floor(5*Math.abs(Math.sin(t*1.3+i))))+'ms',W-24,36);
@@ -441,7 +472,7 @@
   var dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffe6a8,size:.07,transparent:true,opacity:.65,depthWrite:false}));scene.add(dust);
 
   /* colour themes: accent roles G(old) B(lue) T(eal) V(iolet) per product, plus backdrop, steel, beams and halos */
-  var ROLES=['G','B','T','V','G','G','B','V','G','T'];
+  var ROLES=['G','B','T','V','G','G','B','V','G','T','V','B'];
   var THEMES=[
     {G:'#e8bb55',B:'#7fb0e8',T:'#7fd0c0',V:'#a9a3d8',bg:['#10264d','#0a1630','#050a18'],slab:0x56688a,beam:[0x4f8fe0,0xe8bb55,0x7f8fd8],halo:[0xe8bb55,0x7fb0e8,0x7fb0e8]},
     {G:'#7ef0ff',B:'#4cb8ff',T:'#9afff0',V:'#8aa8ff',bg:['#0b3447','#082030','#03090f'],slab:0x4f7f96,beam:[0x35c8ff,0x9afff0,0x4c9bff],halo:[0x7ef0ff,0x4cb8ff,0x9afff0]},
@@ -483,7 +514,7 @@
     var wide=w/h>1.15&&w>820;
     root.position.set(wide?2.6:0,wide?0:2.2,wide?0:-4);root.scale.setScalar(wide?1:.7);
     SL.position.set(root.position.x-6,11,root.position.z+27);SL.target.position.set(root.position.x,0,root.position.z+11);
-    cam.position.set(0,2.4,wide?19.5:22);tBase.set(root.position.x,wide?.9:1.8,0);
+    cam.position.set(0,2.4,(wide?19.5:22)+(RAD-11));tBase.set(root.position.x,wide?.9:1.8,0);
   }
   size();addEventListener('resize',size);
 
