@@ -1523,7 +1523,7 @@ body{font-weight:400;font-kerning:normal;font-feature-settings:"kern","liga","ca
 h1,h2,h3,.sec-title,.htitle,.about-hero h1,.svcs-hero h1{text-wrap:balance;font-kerning:normal}
 .sec-title,.about-hero h1,.svcs-hero h1{letter-spacing:.015em;line-height:1.02;font-weight:400}
 h1 em,h2 em,.sec-title em,.about-hero h1 em,.svcs-hero h1 em{font-family:'Playfair Display','DM Serif Display',serif;font-style:italic;font-weight:500;letter-spacing:-.01em;
- background:linear-gradient(100deg,#b07d10 0%,#e8bb55 45%,#1a6b8a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+ background:linear-gradient(100deg,#e8bb55 0%,#e8bb55 45%,#5cc3e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 p,.sec-lead,.pillar-p,.team-desc{text-wrap:pretty;hyphens:auto;max-width:68ch}
 .sec-lead,.about-hero p,.svcs-hero p{font-size:clamp(1.05rem,1.2vw,1.2rem);line-height:1.85;font-weight:400}
 .sec-eyebrow,[class*="eyebrow"],.eye{font-family:'IBM Plex Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.32em;font-size:.68rem}
@@ -1560,7 +1560,7 @@ body::before { content:''; position: fixed; inset: -20%; z-index: -1; pointer-ev
               radial-gradient(circle at 60% 85%, rgba(232,187,85,0.12), transparent 35%);
   animation: stDrift 22s ease-in-out infinite alternate; }
 @keyframes stDrift { to { transform: translate(4%, -3%) scale(1.12) rotate(3deg); } }
-.page h1 em, .sec-title em, .htitle .hacc { background: linear-gradient(90deg, #b07d10, #e8bb55, #1a6b8a, #b07d10); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: stFlow 6s linear infinite; }
+.page h1 em, .sec-title em, .htitle .hacc { background: linear-gradient(90deg, #e8bb55, #e8bb55, #5cc3e6, #e8bb55); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: stFlow 6s linear infinite; }
 @keyframes stFlow { to { background-position: 250% 0; } }
 nav { box-shadow: 0 6px 30px rgba(26,23,20,0.08); }
 .nav-links a { padding: 0.35rem 0; }
@@ -1641,7 +1641,7 @@ em { font-family: var(--serif); font-style: italic; }
 .t-orbit::after{content:'';position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#e8bb55;box-shadow:0 0 14px #e8bb55}
 .t-orbit.o2::after{background:#4fb3d4;box-shadow:0 0 14px #4fb3d4}
 @keyframes tSpin{to{transform:rotate(360deg)}}
-.team-name{background:linear-gradient(90deg,#1a1714,#b07d10,#1a6b8a,#1a1714);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tName 6s linear infinite;font-size:1.9rem}
+.team-name{background:linear-gradient(90deg,#f4efe4,#e8bb55,#5cc3e6,#f4efe4);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tName 6s linear infinite;font-size:1.9rem}
 @keyframes tName{to{background-position:300% 0}}
 .team-card{position:relative}
 .team-card::before{height:5px;background-size:200% 100%;animation:tBar 3s linear infinite}
@@ -1684,7 +1684,7 @@ h1 em,h2 em,.sec-title em{background-size:200% auto;animation:taShimmer 6s linea
 @media(prefers-reduced-motion:reduce){.ta-w{opacity:1!important;animation:none!important;transform:none!important}h1 em,h2 em,.sec-title em{animation:none}.sec-eyebrow::before{transform:none}}
 </style>
 <style id="type-boost">
-#ta-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#b07d10,#e8bb55,#1a6b8a);z-index:10000;pointer-events:none}
+#ta-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#e8bb55,#e8bb55,#5cc3e6);z-index:10000;pointer-events:none}
 .sec-eyebrow{font-variant-numeric:tabular-nums}
 .sec-title,.about-hero h1,.svcs-hero h1{position:relative;background-image:linear-gradient(110deg,currentColor 40%,#b07d10 50%,currentColor 60%);background-size:250% 100%;background-position:150% 0;-webkit-background-clip:text;background-clip:text}
 .ta-go.sec-title,.ta-go.htitle{animation:taSweep 2.4s .6s ease-out 1 both}
@@ -1702,7 +1702,7 @@ a:not(.btn):hover{background-size:100% 1px}
 .nav-links a{font-weight:500;opacity:0;transform:translateY(-14px);animation:mnDrop .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.15s + var(--k,0)*90ms);transition:color .25s,letter-spacing .45s cubic-bezier(.22,1,.36,1),text-shadow .3s}
 .nav-links li:nth-child(1) a{--k:0}.nav-links li:nth-child(2) a{--k:1}.nav-links li:nth-child(3) a{--k:2}.nav-links li:nth-child(4) a{--k:3}.nav-links li:nth-child(5) a{--k:4}.nav-links li:nth-child(6) a{--k:5}
 .nav-links a:hover{letter-spacing:.2em;text-shadow:0 0 14px rgba(232,187,85,.55)}
-.nav-links a::after{height:2px;background:linear-gradient(90deg,#b07d10,#e8bb55,#1a6b8a);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.nav-links a::after{height:2px;background:linear-gradient(90deg,#e8bb55,#e8bb55,#5cc3e6);transition:width .45s cubic-bezier(.22,1,.36,1)}
 .nav-links a.active{color:var(--amber)}.nav-links a.active::after{width:100%}
 @keyframes mnDrop{to{opacity:1;transform:none}}
 .mobile-menu.open a{opacity:0;transform:translateX(-24px);animation:mnSlide .6s cubic-bezier(.22,1,.36,1) forwards;transition:color .25s,letter-spacing .4s}
@@ -1934,7 +1934,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 .eco-body{display:flex;flex-direction:column;gap:.9rem}
 .eco-badge{align-self:flex-start;font-family:var(--mono);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:#e8bb55;border:1px solid rgba(232,187,85,.45);background:rgba(232,187,85,.07);padding:.45rem .9rem}
 .eco-name{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.1;color:#f4efe4}
-.eco-name em{font-style:italic;background:linear-gradient(100deg,#b07d10,#e8bb55 45%,#4cc75c);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:taShimmer 6s linear infinite}
+.eco-name em{font-style:italic;background:linear-gradient(100deg,#e8bb55,#fff3c4 45%,#4cc75c);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:taShimmer 6s linear infinite}
 .eco-sub{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .eco-desc{color:#b9b4a8;line-height:1.8;max-width:46ch}
 .eco-card + .eco-card{margin-top:2rem}
