@@ -67,8 +67,8 @@
 <div class="pal" role="group" aria-label="Metal finish">
   <button data-p="0"><i style="background:#76818f;color:#76818f"></i>Steel</button>
   <button data-p="1"><i style="background:#4a525d;color:#4a525d"></i>Gunmetal</button>
-  <button data-p="2" class="on"><i style="background:#4a7cc0;color:#3f6a9e"></i>Blue Steel</button>
-  <button data-p="3"><i style="background:#2c3139;color:#6d7682"></i>Dark Steel</button>
+  <button data-p="2"><i style="background:#4a7cc0;color:#3f6a9e"></i>Blue Steel</button>
+  <button data-p="3" class="on"><i style="background:#2c3139;color:#6d7682"></i>Dark Steel</button>
 </div>
 <div class="copy">
   <img class="logo" src="media/logo/logo-light.png" alt="Black Iron Quantum AI">
@@ -197,7 +197,7 @@
   }
   [].forEach.call(document.querySelectorAll('.pal button'),function(b){b.addEventListener('click',function(){setPal(+b.dataset.p)})});
 
-  setPal(2);
+  setPal(3);
   var controls=new THREE.OrbitControls(cam,cv);
   controls.enableDamping=true;controls.dampingFactor=.06;controls.enableZoom=false;controls.enablePan=false;
   controls.minPolarAngle=Math.PI*.3;controls.maxPolarAngle=Math.PI*.55;
