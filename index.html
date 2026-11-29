@@ -1005,12 +1005,12 @@ footer {
     margin-top: 3rem;
   }
   .recog-card { background: var(--iron-card); overflow: hidden; }
-  .recog-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; }
+  .recog-img { width: 100%; aspect-ratio: 4/3; overflow: hidden; }
   .recog-img img {
     width: 100%; height: 100%; object-fit: cover; display: block;
-    filter: grayscale(15%); transition: filter 0.3s;
+    filter: brightness(1.08) contrast(1.05) saturate(1.1); transition: filter 0.3s;
   }
-  .recog-card:hover .recog-img img { filter: grayscale(0%); }
+  .recog-card:hover .recog-img img { filter: brightness(1.12) contrast(1.08) saturate(1.15); }
   .recog-caption {
     padding: 1.2rem 1.5rem;
     font-family: var(--mono); font-size: 0.62rem;
