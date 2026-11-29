@@ -612,8 +612,11 @@
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;
     cam.position.x=tBase.x*.0+mx*3+Math.sin(t*.25)*.6;cam.position.y=2.4-my*1.2+Math.cos(t*.3)*.3;cam.lookAt(tBase.x+Math.sin(t*.2)*.3,tBase.y,0);
     knot.rotation.x+=dt*.25;knot.rotation.y+=dt*.4;knot.position.y=.4+Math.sin(t)*.25;
-    panels.forEach(function(p,i){var on=i===sel,s=on?1.22:.9;p.grp.scale.x+=(s-p.grp.scale.x)*Math.min(1,dt*6);p.grp.scale.y=p.grp.scale.x;p.grp.scale.z=1;
-      p.glow.material.opacity=0;p.grp.position.y=.6+Math.sin(t*.9+i)*.12+(on?.35:0)});
+    /* the card that comes to the front lifts up and zooms in with a small spring overshoot */
+    panels.forEach(function(p,i){var on=i===sel,s=on?1.26:.9,lift=on?.5:0;
+      p.sv=(p.sv||0)+((s-p.grp.scale.x)*70-(p.sv||0)*7)*dt;p.grp.scale.x+=p.sv*dt;p.grp.scale.y=p.grp.scale.x;p.grp.scale.z=1;
+      p.yo=p.yo||0;p.yv=(p.yv||0)+((lift-p.yo)*60-(p.yv||0)*7)*dt;p.yo+=p.yv*dt;
+      p.glow.material.opacity=0;p.grp.position.y=.6+Math.sin(t*.9+i)*.12+p.yo});
     acc+=dt;if(acc>.09){acc=0;var near=[sel,(sel+1)%N,(sel+N-1)%N];near.forEach(function(i){drawPanel(panels[i],i,t)})}
     if(!reduce&&t-lastUser>7){autoT+=dt;if(autoT>4.2){autoT=0;go(sel+1,false)}}else autoT=0;
     panels.forEach(function(pn){pn.tick(t)});
