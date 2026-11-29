@@ -325,6 +325,26 @@
         g.fillStyle='#e8f0ff';g.font='700 11px IBM Plex Mono, monospace';g.fillText(it[0],328,y+22);lab(g,it[1],328,y+36,'#7f9bc8',7);
         fillRR(g,328,y+42,86,7,3.5,'rgba(8,14,30,.8)');fillRR(g,328,y+42,86*v,7,3.5,it[2]);
         fillRR(g,424,y+16,56,20,10,'rgba(8,14,30,.8)');circ(g,435,y+26,3.5,it[2]);g.fillStyle=it[2];g.font='700 7px IBM Plex Mono, monospace';g.fillText(it[4],443,y+29)})}}
+   ,{n:'AI INTERNAL AUDIT',t:'Independent AI assurance: continuous controls testing and anomaly detection',c:TEAL,d:function(g,t){
+      var CY=7,cyc=Math.floor(t/CY),lt=t%CY;
+      glass(g,24,108,250,190,14);lab(g,'CONTROLS UNDER TEST',38,126,'#b9c8e3',9);
+      var T=['ACCESS CONTROLS','SEGREGATION OF DUTIES','JOURNAL ENTRIES','VENDOR PAYMENTS','CLOSE PROCESS'];
+      T.forEach(function(n,i){var y=136+i*31,sc=lt>(i+1)*1.1,r=rnd(cyc*5+i+2),st=r>.78?2:r>.62?1:0,col=['#2fe3c8','#ffb02e','#ff5c70'][st];
+        fillRR(g,34,y,230,26,8,'rgba(8,14,30,.6)');rr(g,34,y,230,26,8);g.strokeStyle=sc?col:'rgba(150,180,230,.25)';g.lineWidth=1;g.stroke();
+        g.fillStyle='#e8f0ff';g.font='700 9px IBM Plex Mono, monospace';g.fillText(n,46,y+16);
+        if(sc){circ(g,248,y+13,8,'rgba(8,14,30,.9)',col,1.6);g.strokeStyle=col;g.lineWidth=2;g.lineCap='round';g.beginPath();
+          if(st===0){g.moveTo(244,y+13);g.lineTo(247,y+16);g.lineTo(253,y+9)}else if(st===1){g.moveTo(248,y+8);g.lineTo(248,y+14);g.moveTo(248,y+17);g.lineTo(248,y+17.5)}else{g.moveTo(244,y+9);g.lineTo(252,y+17);g.moveTo(252,y+9);g.lineTo(244,y+17)}g.stroke()}
+        else{for(var k=0;k<3;k++){g.globalAlpha=.3+.7*Math.abs(Math.sin(t*5+k));circ(g,242+k*6,y+13,2,'#8fa6cc');g.globalAlpha=1}}});
+      var sy=Math.min(136+5*31,136+(lt/1.1-.2)*31);if(lt<6.5){g.fillStyle='rgba(47,227,200,.8)';g.fillRect(34,sy,230,1.6);var sg=g.createLinearGradient(0,sy-16,0,sy);sg.addColorStop(0,'rgba(47,227,200,0)');sg.addColorStop(1,'rgba(47,227,200,.22)');g.fillStyle=sg;g.fillRect(34,sy-16,230,16)}
+      glass(g,286,108,202,128,14);lab(g,'ANOMALY SCAN',300,126,'#b9c8e3',9);
+      var X0=298,Y0=134,W=178,H=92,sw=((t*.55)%1.15)*W;grid(g,X0,Y0,W,H);
+      for(var i=0;i<46;i++){var px=X0+8+rnd(i+90)*(W-16),out=i%11===3,py=Y0+H-10-(px-X0)/W*(H-34)*.7-rnd(i+130)*20-(out?30:0),tested=px-X0<sw;
+        if(tested&&out){circ(g,px,py,3.6,'#ff5c70');circ(g,px,py,7+2*Math.sin(t*5+i),null,'rgba(255,92,112,.75)',1.3)}else circ(g,px,py,2.4,tested?'#2fe3c8':'rgba(150,180,230,.4)')}
+      ln(g,X0+Math.min(sw,W),Y0,X0+Math.min(sw,W),Y0+H,1.4,'rgba(159,245,227,.8)');
+      glass(g,286,244,202,54,14);lab(g,'AUDIT OPINION',300,261,'#b9c8e3',9);
+      var ok=.5+.5*Math.sin(t*.4);fillRR(g,300,268,120,10,5,'rgba(8,14,30,.85)');var og=g.createLinearGradient(300,0,420,0);og.addColorStop(0,'#ff5c70');og.addColorStop(.5,'#ffb02e');og.addColorStop(1,'#2fe3c8');fillRR(g,300,268,120,10,5,og);
+      circ(g,300+120*(.68+.08*ok),273,6,'#ffffff');circ(g,300+120*(.68+.08*ok),273,10,null,'rgba(255,255,255,.5)',1.2);
+      fillRR(g,430,262,48,20,10,'rgba(47,227,200,.18)');g.fillStyle='#2fe3c8';g.font='700 7px IBM Plex Mono, monospace';g.fillText('EFFECTIVE',436,275)}}
    ,{n:'ERP SOLUTIONS',t:'Enterprise resource planning that connects finance, operations and people',c:BLUE,d:function(g,t){
       glass(g,24,108,300,190,14);lab(g,'CONNECTED MODULES',38,126,'#b9c8e3',9);
       var cx=174,cy=208,M=[['FINANCE','#ffc43d'],['SALES','#4aa8ff'],['INVENTORY','#2fe3c8'],['PRODUCTION','#a183ff'],['HR','#ff7a59'],['PURCHASING','#ff5fa8']];
@@ -341,6 +361,24 @@
         circ(g,368,y,on?9:7,null,s[1],on?2.4:1.6);sphere(g,368,y,on?5.5:4.5,s[1]);g.fillStyle=on?'#ffffff':'#cfe0ff';g.font='700 10px IBM Plex Mono, monospace';g.fillText(s[0],386,y+3.5);
         fillRR(g,386,y+9,86,5,2.5,'rgba(8,14,30,.8)');fillRR(g,386,y+9,86*(.35+.6*Math.abs(Math.sin(t*.6+i*1.3))),5,2.5,s[1])});
       circ(g,368,ty,4,'#ffffff')}}
+   ,{n:'AI PAYROLL',t:'Automated payroll: attendance, overtime, tax and payslips verified by AI',c:GOLD,d:function(g,t){
+      var PER=7,lt=t%PER;
+      glass(g,24,108,250,190,14);lab(g,'ATTENDANCE',38,126,'#b9c8e3',9);
+      ['M','T','W','T','F','S','S'].forEach(function(d,i){lab(g,d,92+i*24,138,'#8fa6cc',8)});
+      for(var e=0;e<5;e++){var y=150+e*30;fillRR(g,34,y-9,230,26,8,'rgba(8,14,30,.55)');g.fillStyle='#e8f0ff';g.font='700 9px IBM Plex Mono, monospace';g.fillText('EMP-00'+(e+1),44,y+7);
+        var ot=0;for(var d=0;d<7;d++){var r=rnd(e*7+d+5),st=r<.08?2:r>.85?1:0,on=lt>.3+d*.35+e*.05;if(!on){circ(g,100+d*24-4,y+3,3,'rgba(150,180,230,.25)');continue}
+          var col=['#2fe3c8','#ffc43d','#ff5c70'][st];if(st===1)ot++;circ(g,100+d*24-4,y+3,5,col);if(st===0){g.strokeStyle='#04121a';g.lineWidth=1.6;g.lineCap='round';g.beginPath();g.moveTo(100+d*24-6.5,y+3);g.lineTo(100+d*24-4.5,y+5);g.lineTo(100+d*24-1.5,y+1);g.stroke()}}}
+      circ(g,44,284,3.5,'#2fe3c8');lab(g,'PRESENT',52,287,'#8fa6cc',7.5);circ(g,106,284,3.5,'#ffc43d');lab(g,'OVERTIME',114,287,'#8fa6cc',7.5);circ(g,176,284,3.5,'#ff5c70');lab(g,'ABSENT',184,287,'#8fa6cc',7.5);
+      glass(g,286,108,202,190,14);lab(g,'PAYSLIP',300,126,'#fde68a',10);
+      fillRR(g,436,115,42,15,7.5,'rgba(255,196,61,.14)');g.fillStyle='#ffc43d';g.font='700 7px IBM Plex Mono, monospace';g.fillText('PDF',449,125.5);
+      var R=[['BASIC',.8,'#4aa8ff',1],['OVERTIME',.22,'#ffc43d',1],['TAX',.18,'#ff7a59',-1],['DEDUCTIONS',.1,'#ff5c70',-1]];
+      R.forEach(function(rw,i){var y=146+i*30,p=Math.max(0,Math.min(1,(lt-.6-i*.7)/.6)),e2=1-Math.pow(1-p,3);
+        lab(g,(rw[3]<0?'- ':'+ ')+rw[0],300,y+8,'#d6e4ff',9);fillRR(g,300,y+14,174,8,4,'rgba(8,14,30,.85)');fillRR(g,300,y+14,Math.max(6,174*rw[1]*e2),8,4,rw[2])});
+      ln(g,300,268,474,268,1.2,'rgba(150,180,230,.4)');
+      var pn=Math.max(0,Math.min(1,(lt-3.6)/.7)),en=1-Math.pow(1-pn,3);
+      lab(g,'NET PAY',300,262,'#ffe9b0',10);var ng=g.createLinearGradient(300,0,474,0);ng.addColorStop(0,'#ffc43d');ng.addColorStop(1,'#fff0b0');fillRR(g,300,273,174,12,6,'rgba(8,14,30,.85)');fillRR(g,300,273,Math.max(6,174*.74*en),12,6,ng);
+      if(lt>4.6){var sp=Math.min(1,(lt-4.6)/.35),sc=1+.35*(1-sp);g.save();g.translate(430,236);g.rotate(-.12);g.scale(sc,sc);g.globalAlpha=sp;rr(g,-44,-12,88,24,6);g.strokeStyle='#2fe3c8';g.lineWidth=2;g.stroke();
+        g.fillStyle='#2fe3c8';g.font='700 9px IBM Plex Mono, monospace';g.textAlign='center';g.fillText('AI VERIFIED',-2,3.5);g.beginPath();g.moveTo(-40,0);g.lineTo(-37,3);g.lineTo(-32,-3);g.stroke();g.textAlign='left';g.restore()}}}
   ];
   var fc=document.createElement('canvas');fc.width=4;fc.height=64;var fg=fc.getContext('2d'),fgr=fg.createLinearGradient(0,0,0,64);fgr.addColorStop(0,'#000');fgr.addColorStop(1,'#fff');fg.fillStyle=fgr;fg.fillRect(0,0,4,64);
   var fadeTex=new THREE.CanvasTexture(fc);   /* mirrored copies fade out downward (alpha map) */
@@ -472,7 +510,7 @@
   var dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffe6a8,size:.07,transparent:true,opacity:.65,depthWrite:false}));scene.add(dust);
 
   /* colour themes: accent roles G(old) B(lue) T(eal) V(iolet) per product, plus backdrop, steel, beams and halos */
-  var ROLES=['G','B','T','V','G','G','B','V','G','T','V','B'];
+  var ROLES=['G','B','T','V','G','G','B','V','G','T','V','T','B','G'];
   var THEMES=[
     {G:'#e8bb55',B:'#7fb0e8',T:'#7fd0c0',V:'#a9a3d8',bg:['#10264d','#0a1630','#050a18'],slab:0x56688a,beam:[0x4f8fe0,0xe8bb55,0x7f8fd8],halo:[0xe8bb55,0x7fb0e8,0x7fb0e8]},
     {G:'#7ef0ff',B:'#4cb8ff',T:'#9afff0',V:'#8aa8ff',bg:['#0b3447','#082030','#03090f'],slab:0x4f7f96,beam:[0x35c8ff,0x9afff0,0x4c9bff],halo:[0x7ef0ff,0x4cb8ff,0x9afff0]},
