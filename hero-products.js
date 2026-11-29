@@ -249,11 +249,41 @@
       glass(g,336,108,152,190,14);lab(g,'STRATEGY MIX',350,126,'#b9c8e3',9);
       [['EQ',.7,PAL[0]],['FX',.5,PAL[1]],['VOL',.62,PAL[2]],['RATES',.4,PAL[4]]].forEach(function(it,i){var y=146+i*34;lab(g,it[0],350,y+8,'#d6e4ff',10);meter(g,350,y+14,124,it[1]*(.94+.06*Math.sin(t*1.5+i)),it[2])})}},
    {n:'BLACK IRON FINTECH',t:'AI-powered accounting and finance software for modern enterprises',c:BLUE,d:function(g,t){
-      dial(g,118,204,56);donut(g,118,204,42,18,[[.4,PAL[0]],[.3,PAL[3]],[.3,PAL[1]]],t*.25);
-      g.fillStyle='#ffffff';g.font='400 30px Bebas Neue, Impact, sans-serif';g.textAlign='center';g.fillText('AI',118,214);g.fillStyle='#8fa6cc';g.font='500 8px IBM Plex Mono, monospace';g.fillText('FINANCE',118,228);g.textAlign='left';
-      glass(g,212,108,276,190,14);lab(g,'CASH FLOW',226,126,'#b9c8e3',9);grid(g,226,136,248,120);
-      for(var i=0;i<8;i++){var x=232+i*30,base=256;[[.4,PAL[0],'#a6d4ff'],[.25,PAL[1],'#9ff5e3'],[.2,PAL[2],'#ffe29a']].forEach(function(sg,k){var h=sg[0]*(70+40*rnd(i+k*3))*(.85+.15*Math.sin(t*1.2+i+k)),gr=g.createLinearGradient(0,base-h,0,base);gr.addColorStop(0,sg[2]);gr.addColorStop(1,sg[1]);fillRR(g,x,base-h,22,h-2,4,gr);base-=h})}
-      var cg=g.createRadialGradient(458,276,2,458,276,16);cg.addColorStop(0,'#fff3b8');cg.addColorStop(.5,'#ffc43d');cg.addColorStop(1,'#8a5a10');circ(g,458,276,15,cg);circ(g,458,276,10,null,'rgba(120,80,10,.8)',1.5)}},
+      function hx(sd,n){var s='';for(var i=0;i<n;i++)s+='0123456789ABCDEF'.charAt(Math.floor(rnd(sd*7.3+i*3.1+1.7)*16));return s}
+      glass(g,24,108,300,190,14);lab(g,'BLOCKCHAIN LEDGER',38,126,'#b9c8e3',9);
+      var PER=3.4,idx=Math.floor(t/PER),ph=(t%PER)/PER,sl=Math.max(0,(ph-.8)/.2);sl=sl*sl*(3-2*sl);
+      g.save();rr(g,24,132,300,106,0);g.clip();
+      var BW=78,BH=88,BY=140,GAP=20;
+      function bx(k){return 40+(k-sl)*(BW+GAP)}
+      /* chain links and travelling confirmation pulses */
+      for(var k=0;k<3;k++){var x0=bx(k)+BW,x1=bx(k+1),cx=(x0+x1)/2,cy=BY+BH/2;
+        g.strokeStyle='#8fb4e8';g.lineWidth=2.2;rr(g,cx-12,cy-5,15,10,5);g.stroke();rr(g,cx-3,cy-5,15,10,5);g.stroke();
+        var f=((t*.9+k*.3)%1);circ(g,x0+(x1-x0)*f,cy,2.4,'#9ff5e3')}
+      for(var k2=0;k2<4;k2++){
+        var bi=idx-2+k2,x=bx(k2),mining=(k2===2&&sl===0)||k2===3,prog=k2===2?Math.min(1,ph/.78):0,done=!mining||prog>=1,acc=done?'#2fe3c8':'#ffc43d';
+        var gr=g.createLinearGradient(0,BY,0,BY+BH);gr.addColorStop(0,'#26427a');gr.addColorStop(1,'#0d1a38');rr(g,x,BY,BW,BH,10);g.fillStyle=gr;g.fill();g.strokeStyle=acc;g.lineWidth=1.6;g.stroke();
+        g.fillStyle='rgba(255,255,255,.10)';g.fillRect(x+8,BY+1.5,BW-16,1);
+        lab(g,'BLOCK',x+8,BY+14,'#9fb2d4',7.5);g.fillStyle=acc;g.font='700 9px IBM Plex Mono, monospace';g.fillText('#'+hx(bi,3),x+42,BY+14);
+        lab(g,'PREV',x+8,BY+30,'#6f8fc0',7);g.fillStyle='#cfe0ff';g.font='500 8.5px IBM Plex Mono, monospace';g.fillText(hx(bi-1,6),x+8,BY+40);
+        lab(g,'HASH',x+8,BY+54,'#6f8fc0',7);g.fillStyle=done?'#e8f4ff':'#ffd98a';g.fillText(done?hx(bi,6):hx(Math.floor(t*16)+bi*3,6),x+8,BY+64);
+        for(var q=0;q<4;q++)fillRR(g,x+8+q*16,BY+72,12,7,2,acc);
+        if(mining&&!done){g.fillStyle='rgba(8,14,30,.8)';g.fillRect(x+6,BY+BH-5,BW-12,3);g.fillStyle='#ffc43d';g.fillRect(x+6,BY+BH-5,(BW-12)*prog,3)}}
+      g.restore();
+      /* peer network reaching consensus */
+      lab(g,'CONSENSUS',38,254,'#9fb2d4',8);
+      var NX=[78,132,186,240,294],NYv=[276,266,280,266,276];
+      for(var a=0;a<4;a++){ln(g,NX[a],NYv[a],NX[a+1],NYv[a+1],1.4,'rgba(111,180,255,.5)');var f2=((t*.8+a*.27)%1);circ(g,NX[a]+(NX[a+1]-NX[a])*f2,NYv[a]+(NYv[a+1]-NYv[a])*f2,2,'#9ff5e3')}
+      ln(g,NX[0],NYv[0],NX[2],NYv[2],1,'rgba(111,180,255,.25)');ln(g,NX[2],NYv[2],NX[4],NYv[4],1,'rgba(111,180,255,.25)');
+      NX.forEach(function(x,i){var ok=((t*1.2+i*.5)%2.5)>.9;sphere(g,x,NYv[i],7,ok?'#2fe3c8':'#6f8fc0')});
+      /* ledger feed */
+      glass(g,336,108,152,190,14);lab(g,'LEDGER FEED',350,126,'#b9c8e3',9);
+      g.save();rr(g,336,134,152,158,0);g.clip();
+      var RH=34,off=(t*16)%RH,base=Math.floor(t*16/RH),L=['PAYMENT','INVOICE','TRANSFER','AUDIT','SETTLE','RECEIPT'],C=['#4aa8ff','#ffc43d','#2fe3c8','#a183ff','#ff7a59','#2fe3c8'];
+      for(var r=0;r<6;r++){var y=140+r*RH-off,id=base+(5-r),ci=Math.floor(rnd(id)*6);if(y>290||y<130)continue;
+        fillRR(g,346,y,132,28,9,'rgba(8,14,30,.6)');rr(g,346,y,132,28,9);g.strokeStyle='rgba(150,180,230,.25)';g.lineWidth=1;g.stroke();
+        circ(g,360,y+14,5,C[ci]);g.fillStyle='#e8f0ff';g.font='700 9px IBM Plex Mono, monospace';g.fillText(L[ci],370,y+12);lab(g,'0x'+hx(id,5),370,y+23,'#7f9bc8',7.5);
+        g.strokeStyle='#2fe3c8';g.lineWidth=1.8;g.lineCap='round';g.beginPath();g.moveTo(458,y+14);g.lineTo(462,y+18);g.lineTo(469,y+9);g.stroke()}
+      g.restore()}},
    {n:'DATAVIZ INTELLIGENCE',t:'Interactive data visualization for product teams and commercial companies',c:VIOLET,d:function(g,t){
       glass(g,24,108,296,190,14);lab(g,'LIVE HEATMAP',38,126,'#b9c8e3',9);
       for(var y=0;y<5;y++)for(var x=0;x<9;x++){var v=(Math.sin(t*1.1+x*.6+y*1.1)+1)/2,col=PAL[(x+y*2)%PAL.length],gr=g.createLinearGradient(0,136+y*32,0,136+y*32+27);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(20,34,70,.9)');g.globalAlpha=.3+.7*v;fillRR(g,38+x*31,136+y*32,27,27,6,gr);g.globalAlpha=1}
