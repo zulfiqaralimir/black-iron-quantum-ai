@@ -1937,6 +1937,11 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 .eco-name em{font-style:italic;background:linear-gradient(100deg,#b07d10,#e8bb55 45%,#4cc75c);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:taShimmer 6s linear infinite}
 .eco-sub{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .eco-desc{color:#b9b4a8;line-height:1.8;max-width:46ch}
+.eco-card + .eco-card{margin-top:2rem}
+.eco-mono{display:flex;align-items:center;justify-content:center;width:100%;max-width:220px;aspect-ratio:1;margin:0 auto;font-family:var(--serif);font-weight:700;font-size:clamp(4rem,10vw,6.5rem);letter-spacing:.04em;color:#e8bb55;border:1px solid rgba(232,187,85,.45);background:rgba(232,187,85,.07);text-shadow:0 0 30px rgba(232,187,85,.35);animation:clFloat 6s ease-in-out infinite}
+.eco-link{align-self:flex-start;font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#e8bb55;text-decoration:none;border-bottom:1px solid rgba(232,187,85,.45);padding-bottom:.2rem}
+.eco-link:hover{color:#fff3c4}
+@media(prefers-reduced-motion:reduce){.eco-mono{animation:none!important}}
 @media(max-width:800px){.eco-card{grid-template-columns:1fr;padding:2rem 1.6rem}.eco-logo{max-width:260px}}
 @media(prefers-reduced-motion:reduce){.eco-card,.eco-logo img{animation:none!important;opacity:1!important}.eco-card::after,.eco-grid,.eco-orb,#ecosystem .about-hero::before{animation:none}}
 #ma .ma-hero{max-width:1200px;margin:0 auto;padding:8rem 3.5rem 3rem;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
@@ -2532,6 +2537,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
         </div>
         <div class="bod-name">Zulfiqar Ali Mir</div>
         <div class="bod-title">PhD Econometrics · Chief Researcher</div>
+        <div class="bod-title" style="margin-top:-0.6rem">Graduate, Founder Institute Islamabad (2026)</div>
         <div class="bod-divider"></div>
         <p class="bod-desc">Founder of Black Iron Quantum AI Group. PhD in Econometrics, Research Analyst &amp; LLM Trainer at Turing Inc. (Palo Alto). National AI FinTech Winner 2025.</p>
       </div>
@@ -2876,6 +2882,16 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
         <div class="eco-name">NIC <em>Islamabad</em></div>
         <div class="eco-sub">National Incubation Center Islamabad</div>
         <p class="eco-desc">Black Iron Quantum AI is an incubated startup at the National Incubation Center, Islamabad.</p>
+      </div>
+    </div>
+    <div class="eco-card">
+      <span class="eco-orb o1"></span><span class="eco-orb o2"></span><span class="eco-grid"></span>
+      <div class="eco-logo"><div class="eco-mono" aria-hidden="true">FI</div></div>
+      <div class="eco-body">
+        <span class="eco-badge">Graduate &middot; 2026</span>
+        <div class="eco-name">Founder Institute <em>Islamabad</em></div>
+        <p class="eco-desc">Our Founder and Chairman, Zulfiqar Ali Mir, graduated from the Founder Institute Islamabad in October 2026. Founder Institute is a global pre-seed startup accelerator, and its alumni network gives Black Iron Quantum AI access to mentors, founders and resources worldwide.</p>
+        <a class="eco-link" href="https://fi.co" target="_blank" rel="noopener">fi.co &rarr;</a>
       </div>
     </div>
   </div>
@@ -4759,7 +4775,7 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
   var b=document.createElement('button');b.type='button';b.className='cl-dl';b.style.marginTop='1.4rem';b.innerHTML='&#8681;&nbsp; Download PNG';hero.appendChild(b);
   b.addEventListener('click',async function(){
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    var W=1600,H=1000,P=90,S=2;
+    var cards=pg.querySelectorAll('.eco-card'),W=1600,H=1000+(cards.length-1)*500,P=90,S=2;
     var cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;var c=cv.getContext('2d');c.scale(S,S);
     var g=c.createRadialGradient(W/2,0,50,W/2,H*.3,H);g.addColorStop(0,'#14213a');g.addColorStop(.55,'#0a1020');g.addColorStop(1,'#05070d');
     c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -4769,18 +4785,28 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
     c.fillStyle='rgba(232,187,85,.7)';c.fillRect(W/2-80,P+160,160,2);
     c.fillStyle='#b9b4a8';c.font='300 22px Manrope,sans-serif';c.fillText(txt('.about-hero > p:not(.sec-eyebrow)'),W/2,P+205);
     c.textAlign='left';
-    var x=P,y=330,w=W-2*P,h=470;
+    for(var ci=0;ci<cards.length;ci++){
+    var card=cards[ci];function ct(sel){var e=card.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+    var x=P,y=330+ci*500,w=W-2*P,h=470;
     var r=c.createLinearGradient(x,y,x,y+h);r.addColorStop(0,'rgba(255,255,255,.08)');r.addColorStop(1,'rgba(255,255,255,.02)');
     c.fillStyle=r;c.fillRect(x,y,w,h);c.strokeStyle='rgba(232,187,85,.5)';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5);
-    var im=await load(pg.querySelector('.eco-logo img').src);
-    if(im){var bw=380,bh=330,s=Math.min(bw/im.width,bh/im.height),iw=im.width*s,ih=im.height*s;c.drawImage(im,x+60+(bw-iw)/2,y+(h-ih)/2,iw,ih)}
+    var li=card.querySelector('.eco-logo img');
+    if(li){var im=await load(li.src);
+    if(im){var bw=380,bh=330,s=Math.min(bw/im.width,bh/im.height),iw=im.width*s,ih=im.height*s;c.drawImage(im,x+60+(bw-iw)/2,y+(h-ih)/2,iw,ih)}}
+    else{var mt=ct('.eco-mono'),mx=x+60+190,my=y+h/2;c.strokeStyle='rgba(232,187,85,.45)';c.lineWidth=1.5;c.strokeRect(mx-110,my-110,220,220);c.fillStyle='rgba(232,187,85,.07)';c.fillRect(mx-110,my-110,220,220);
+      c.textAlign='center';c.textBaseline='middle';c.fillStyle='#e8bb55';c.font='700 110px "Playfair Display",serif';c.fillText(mt,mx,my+6);c.textBaseline='alphabetic';c.textAlign='left'}
     var tx=x+520,tw=w-520-60;
     c.fillStyle='#e8bb55';c.font='500 17px "IBM Plex Mono",monospace';c.letterSpacing='4px';
-    var badge=txt('.eco-badge').toUpperCase();c.strokeStyle='rgba(232,187,85,.5)';c.strokeRect(tx,y+60,c.measureText(badge).width+36,40);c.fillText(badge,tx+18,y+86);c.letterSpacing='0px';
-    c.fillStyle='#f4efe4';c.font='500 78px "Playfair Display",serif';c.fillText(txt('.eco-name'),tx,y+190);
-    c.fillStyle='#e8bb55';c.font='500 20px "IBM Plex Mono",monospace';c.letterSpacing='3px';c.fillText(txt('.eco-sub').toUpperCase(),tx,y+240);c.letterSpacing='0px';
+    var badge=ct('.eco-badge').toUpperCase();c.strokeStyle='rgba(232,187,85,.5)';c.lineWidth=1.5;c.strokeRect(tx,y+60,c.measureText(badge).width+36,40);c.fillText(badge,tx+18,y+86);c.letterSpacing='0px';
+    c.fillStyle='#f4efe4';c.font='500 78px "Playfair Display",serif';
+    var nl=wrap(c,ct('.eco-name'),tw),cur;
+    if(nl.length>1){c.font='500 58px "Playfair Display",serif';nl=wrap(c,ct('.eco-name'),tw);nl.forEach(function(l,i){c.fillText(l,tx,y+165+i*66)});cur=y+165+(nl.length-1)*66+50}
+    else{c.fillText(nl[0],tx,y+190);cur=y+240}
+    var sub=ct('.eco-sub');
+    if(sub){c.fillStyle='#e8bb55';c.font='500 20px "IBM Plex Mono",monospace';c.letterSpacing='3px';c.fillText(sub.toUpperCase(),tx,cur);c.letterSpacing='0px';cur+=65}
     c.fillStyle='#b9b4a8';c.font='300 24px Manrope,sans-serif';
-    wrap(c,txt('.eco-desc'),tw).forEach(function(l,i){c.fillText(l,tx,y+305+i*36)});
+    wrap(c,ct('.eco-desc'),tw).forEach(function(l,i){c.fillText(l,tx,cur+i*36)});
+    }
     c.fillStyle='rgba(232,187,85,.45)';c.fillRect(P,H-110,W-2*P,1);
     c.textAlign='right';c.fillStyle='#e8bb55';c.font='500 24px "Playfair Display",serif';c.fillText(COMPANY,W-P,H-50);
     cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Black-Iron-Quantum-AI-Incubation-Ecosystem.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png');
