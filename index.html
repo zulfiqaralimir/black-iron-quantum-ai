@@ -1942,6 +1942,9 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 .eco-link{align-self:flex-start;font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#e8bb55;text-decoration:none;border-bottom:1px solid rgba(232,187,85,.45);padding-bottom:.2rem}
 .eco-link:hover{color:#fff3c4}
 @media(prefers-reduced-motion:reduce){.eco-mono{animation:none!important}}
+/* Headline accent words: solid colour so they can never blend into the dark background */
+h1 em,h2 em,h3 em,.sec-title em,.page h1 em,.about-hero h1 em,.svcs-hero h1 em,.htitle .hacc,.tc-name em,.eco-name em,#team .about-hero h1 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#e8bb55!important;color:#e8bb55!important;animation:none!important;text-shadow:none}
+.team-name{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#f4efe4!important;color:#f4efe4!important;animation:none!important}
 @media(max-width:800px){.eco-card{grid-template-columns:1fr;padding:2rem 1.6rem}.eco-logo{max-width:260px}}
 @media(prefers-reduced-motion:reduce){.eco-card,.eco-logo img{animation:none!important;opacity:1!important}.eco-card::after,.eco-grid,.eco-orb,#ecosystem .about-hero::before{animation:none}}
 #ma .ma-hero{max-width:1200px;margin:0 auto;padding:8rem 3.5rem 3rem;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
@@ -2108,7 +2111,7 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 <!-- NAV -->
 <nav>
   <div class="nav-logo" onclick="showPage('home')">
-    <img src="media/logo/logo-dark.png" alt="Black Iron Quantum AI" class="nav-logo-img">
+    <img src="media/logo/logo-light.png" alt="Black Iron Quantum AI" class="nav-logo-img">
   </div>
   <ul class="nav-links">
     <li><a href="#" onclick="showPage('home')">Group</a></li>
