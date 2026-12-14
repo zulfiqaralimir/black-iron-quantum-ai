@@ -2033,6 +2033,20 @@ footer{background:#04060c!important;border-top:1px solid rgba(232,187,85,.2)}
 #economics .team-card .team-name,#team .team-card .team-name{color:#f4efe4!important;font-family:var(--serif)}
 #economics .team-card .team-title,#team .team-card .team-title{color:#e8bb55!important}
 #economics .team-card .team-desc,#team .team-card .team-desc{color:#b9b4a8!important}
+/* Economics photo cards: graphic design */
+#economics .team-card{padding:1.2rem 1.2rem 1.8rem}
+#economics .team-photo{width:100%;height:340px;border-radius:20px;padding:0;margin:.9rem 0 1.3rem;background:linear-gradient(180deg,#f6dc8e,#d9a93a);animation:none;box-shadow:0 22px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.35);overflow:hidden;transform:none!important}
+#economics .team-card:hover .team-photo,#economics .team-card:hover .team-photo-in{transform:none}
+#economics .t-orbit{display:none}
+#economics .team-photo::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 1px,transparent 1px 16px),radial-gradient(circle at 50% 38%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 55%)}
+#economics .team-photo::after{content:"";position:absolute;inset:12px;z-index:4;pointer-events:none;border-radius:12px;background:
+linear-gradient(#fff,#fff) top left/26px 2px no-repeat,linear-gradient(#fff,#fff) top left/2px 26px no-repeat,
+linear-gradient(#fff,#fff) top right/26px 2px no-repeat,linear-gradient(#fff,#fff) top right/2px 26px no-repeat,
+linear-gradient(#fff,#fff) bottom left/26px 2px no-repeat,linear-gradient(#fff,#fff) bottom left/2px 26px no-repeat,
+linear-gradient(#fff,#fff) bottom right/26px 2px no-repeat,linear-gradient(#fff,#fff) bottom right/2px 26px no-repeat;opacity:.85}
+#economics .team-photo-in{position:relative;z-index:1;border-radius:0;border:0;background:transparent}
+#economics .team-photo-in img{filter:drop-shadow(8px 10px 14px rgba(0,0,0,.5))}
+#economics .team-photo-in.cine::before{border-radius:0;background:linear-gradient(180deg,transparent 60%,rgba(7,11,22,.55) 100%);mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){#research::before,#research::after,#economics::before,#economics::after,#team::before,#team::after{display:none}#research .about-hero::before,#economics .about-hero::before,#team .about-hero::before{animation:none}}
 </style>
 <style id="eco-page">
@@ -4958,9 +4972,13 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
           c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=30*S;c.shadowOffsetX=6*S;c.shadowOffsetY=14*S;rr(c,px,py,pw,ph,20);c.fillStyle='#e8bb55';c.fill();c.restore();
           c.save();rr(c,px,py,pw,ph,20);c.clip();
           var bg=c.createLinearGradient(px,py,px,py+ph);bg.addColorStop(0,'#f6dc8e');bg.addColorStop(1,'#d9a93a');c.fillStyle=bg;c.fillRect(px,py,pw,ph);
+          c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=1;for(var d=-ph;d<pw;d+=16){c.beginPath();c.moveTo(px+d,py);c.lineTo(px+d+ph,py+ph);c.stroke()}
+          var hg=c.createRadialGradient(cx2,py+ph*.38,0,cx2,py+ph*.38,ph*.6);hg.addColorStop(0,'rgba(255,255,255,.55)');hg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=hg;c.fillRect(px,py,pw,ph);
           if(im2){var sc=Math.max(pw/im2.width,ph/im2.height),iw2=im2.width*sc,ih2=im2.height*sc;c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=18*S;c.shadowOffsetX=6*S;c.shadowOffsetY=10*S;c.drawImage(im2,px+(pw-iw2)/2,py-(ih2-ph)*.15,iw2,ih2);c.shadowColor='transparent'}
           else{c.fillStyle='#b07d10';c.font='700 120px "Playfair Display",serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt(e2,'.team-initials'),cx2,py+ph/2);c.textBaseline='alphabetic'}
+          var fg=c.createLinearGradient(0,py+ph*.6,0,py+ph);fg.addColorStop(0,'rgba(7,11,22,0)');fg.addColorStop(1,'rgba(7,11,22,.55)');c.fillStyle=fg;c.fillRect(px,py,pw,ph);
           c.restore();rr(c,px+.75,py+.75,pw-1.5,ph-1.5,20);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;c.stroke();
+          c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;var bx=px+12,by=py+12,bw=pw-24,bh=ph-24,L=26;[[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]].forEach(function(k){c.beginPath();c.moveTo(k[0]+k[2]*L,k[1]);c.lineTo(k[0],k[1]);c.lineTo(k[0],k[1]+k[3]*L);c.stroke()});
           ty=py+ph+50}
         else{avatar(c,im2,cx2,y0+190,105,txt(e2,'.team-initials'),0);ty=y0+360}
         c.textAlign='center';c.fillStyle='#f4efe4';c.font='800 34px "Playfair Display",serif';
