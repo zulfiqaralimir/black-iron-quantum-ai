@@ -1452,6 +1452,13 @@ footer {
 .team-card::after { content:''; position:absolute; inset:0; background: linear-gradient(120deg, transparent 40%, rgba(232,187,85,0.18) 50%, transparent 60%); transform: translateX(-120%); transition: transform 0.9s; pointer-events:none; }
 .team-card:hover { transform: translateY(-8px); box-shadow: 0 22px 50px rgba(176,125,16,0.22); }
 .team-card:hover::after { transform: translateX(120%); }
+/* Cinematic corporate boost: executive card with gold rim, spotlight and deeper lift */
+.team-card { background: linear-gradient(165deg, #ffffff 0%, #fbf6ea 100%); border-color: rgba(176,125,16,0.38); box-shadow: 0 18px 44px rgba(26,23,20,0.14), inset 0 0 0 1px rgba(255,255,255,0.9), 0 0 0 1px rgba(232,187,85,0.12); }
+.team-card:hover { transform: translateY(-12px) scale(1.025); box-shadow: 0 32px 70px rgba(26,23,20,0.22), 0 0 38px rgba(232,187,85,0.35), inset 0 0 0 1px rgba(232,187,85,0.5); }
+.team-card:hover .team-name { color: #b07d10; letter-spacing: 0.01em; }
+.team-name { transition: color 0.4s, letter-spacing 0.4s; }
+.team-photo { box-shadow: 0 10px 28px rgba(176,125,16,0.35), 0 0 0 6px rgba(232,187,85,0.12); }
+@media (prefers-reduced-motion: reduce) { .team-card:hover { transform: none; } }
 .team-photo { width: 124px; height: 124px; margin: 0 auto 1.4rem; border-radius: 50%; padding: 4px; background: conic-gradient(var(--amber), #e8bb55, var(--cold), var(--amber)); transition: transform 0.6s; }
 .team-card:hover .team-photo { transform: rotate(8deg) scale(1.05); }
 .team-photo-in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #fff; border: 3px solid #fff; transition: transform 0.6s; }
