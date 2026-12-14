@@ -1483,6 +1483,11 @@ footer {
 @keyframes tcLine{from{opacity:.25}to{opacity:.8}}
 @keyframes tcDot{0%{top:0;left:0}25%{top:0;left:calc(100% - 6px)}50%{top:calc(100% - 6px);left:calc(100% - 6px)}75%{top:calc(100% - 6px);left:0}100%{top:0;left:0}}
 @media(prefers-reduced-motion:reduce){.team-card .ray,.team-card .line,.team-card .dot{animation:none}}
+/* Typography: bold headings, light accent words, tighter display tracking, utility weights from the supplied snippet */
+h1,h2,.sec-title,.htitle{font-weight:800;letter-spacing:-.015em;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1 em,h2 em,.sec-title em{font-weight:500}
+.page h1+p,.about-hero>p:not(.sec-eyebrow){font-weight:300;letter-spacing:.01em}
+.bold{font-weight:700}.light{font-weight:300}
 /* Uiverse-style download button (pill, arrow circle, Download -> Open) */
 .biq-dl{display:flex;justify-content:center;margin-top:1.4rem}
 .biq-dl .label{position:relative;display:flex;align-items:center;width:176px;height:52px;padding:0 0 0 52px;border-radius:30px;background:#0f1a30;border:1px solid rgba(232,187,85,.6);box-shadow:0 8px 22px rgba(10,16,32,.35);cursor:pointer;overflow:hidden;transition:box-shadow .3s,transform .3s}
