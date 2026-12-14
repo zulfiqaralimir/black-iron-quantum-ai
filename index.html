@@ -1457,6 +1457,14 @@ footer {
 .team-photo-in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #fff; border: 3px solid #fff; transition: transform 0.6s; }
 .team-card:hover .team-photo-in { transform: rotate(-8deg); }
 .team-photo-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Cinematic effect: slow push-in, teal/orange grade, vignette and a moving light sweep */
+.team-photo-in.cine { position: relative; }
+.team-photo-in.cine img { filter: contrast(1.12) saturate(1.15) brightness(0.96) sepia(0.12); animation: cineZoom 12s ease-in-out infinite alternate; transform-origin: 50% 35%; }
+.team-photo-in.cine::before { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:50%; background: radial-gradient(circle at 50% 42%, transparent 48%, rgba(0,0,0,0.55) 100%), linear-gradient(160deg, rgba(0,140,170,0.18), rgba(255,140,40,0.16)); mix-blend-mode: multiply; }
+.team-photo-in.cine::after { content:""; position:absolute; top:-20%; bottom:-20%; width:40%; left:-60%; z-index:3; pointer-events:none; background: linear-gradient(100deg, transparent, rgba(255,240,210,0.45), transparent); transform: skewX(-18deg); animation: cineSweep 6s ease-in-out infinite; }
+@keyframes cineZoom { from { transform: scale(1); } to { transform: scale(1.12) translateY(-2%); } }
+@keyframes cineSweep { 0%, 55% { left:-60%; } 100% { left:140%; } }
+@media (prefers-reduced-motion: reduce) { .team-photo-in.cine img, .team-photo-in.cine::after { animation: none; } }
 .team-role { display: inline-block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; background: var(--amber); padding: 0.3rem 0.9rem; margin-bottom: 1rem; }
 .team-name { font-family: var(--serif); font-size: 1.6rem; color: var(--white); margin-bottom: 0.3rem; }
 .team-title { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cold); }
@@ -3001,7 +3009,7 @@ window.addEventListener('message',function(m){if(!m.data||m.data.biq!=='enter'||
       </div>
       <div class="team-card"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
         <div class="team-role">Economic Think Tank</div>
-        <div class="team-photo"><span class="t-orbit o1"></span><span class="t-orbit o2"></span><div class="team-photo-in"><img src="media/team/dr-ahsen-abbas.jpeg" alt="Dr. Ahsen Abbas" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;"></div></div>
+        <div class="team-photo"><span class="t-orbit o1"></span><span class="t-orbit o2"></span><div class="team-photo-in cine"><img src="media/team/dr-ahsen-abbas.jpeg" alt="Dr. Ahsen Abbas" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;"></div></div>
         <div class="team-name">Dr. Ahsen Abbas</div>
         <div class="team-title">Director Research</div>
         <div class="team-line"></div>
