@@ -22,7 +22,7 @@ if((!id||id==='home')&&!sessionStorage.getItem('biqEntered')){document.documentE
 <link rel="icon" href="media/logo/BlackIronQuantumAI_Logo_Final.png">
 <title>Black Iron Quantum AI Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&family=Cinzel:wght@500;700&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@600;700&family=Cinzel:wght@500;700&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 :root {
   --iron: #f5f2ec;
@@ -1489,7 +1489,7 @@ h1 em,h2 em,.sec-title em{font-weight:500}
 .page h1+p,.about-hero>p:not(.sec-eyebrow){font-weight:300;letter-spacing:.01em}
 .bold{font-weight:700}.light{font-weight:300}
 /* Designation typography */
-.team-card .team-title{font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:.16em;font-size:.72rem}
+.team-card .team-title{font-family:'Montserrat','Manrope',sans-serif;font-weight:700;letter-spacing:.18em;font-size:.7rem;text-transform:uppercase}
 .team-card .team-desc{font-weight:300}
 .team-card .team-name{font-weight:800}
 /* Uiverse-style download button (pill, arrow circle, Download -> Open) */
@@ -4986,7 +4986,7 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
         else{avatar(c,im2,cx2,y0+190,105,txt(e2,'.team-initials'),0);ty=y0+360}
         c.textAlign='center';c.fillStyle='#f4efe4';c.font='800 34px "Playfair Display",serif';
         wrap(c,txt(e2,'.team-name'),CW-60).forEach(function(l){c.fillText(l,cx2,ty);ty+=40});
-        c.fillStyle='#e8bb55';c.font='700 17px Manrope,sans-serif';c.letterSpacing='3px';c.fillText(txt(e2,'.team-title').toUpperCase().slice(0,44),cx2,ty+8);c.letterSpacing='0px';ty+=30;
+        c.fillStyle='#e8bb55';c.font='700 16px Montserrat,Manrope,sans-serif';c.letterSpacing='3px';c.fillText(txt(e2,'.team-title').toUpperCase().slice(0,44),cx2,ty+8);c.letterSpacing='0px';ty+=30;
         c.fillStyle='rgba(232,187,85,.5)';c.fillRect(cx2-30,ty,60,1);ty+=34;
         c.fillStyle='#b9b4a8';c.font='300 19px Manrope,sans-serif';
         wrap(c,txt(e2,'.team-desc'),CW-70).slice(0,Math.max(1,Math.floor((y0+CH-24-ty)/26))).forEach(function(l){c.fillText(l,cx2,ty);ty+=26});
