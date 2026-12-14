@@ -1464,6 +1464,22 @@ footer {
 .team-photo-in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #fff; border: 3px solid #fff; transition: transform 0.6s; }
 .team-card:hover .team-photo-in { transform: rotate(-8deg); }
 .team-photo-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Uiverse-style download button (pill, arrow circle, Download -> Open) */
+.biq-dl{display:flex;justify-content:center;margin-top:1.4rem}
+.biq-dl .label{position:relative;display:flex;align-items:center;width:176px;height:52px;padding:0 0 0 52px;border-radius:30px;background:#0f1a30;border:1px solid rgba(232,187,85,.6);box-shadow:0 8px 22px rgba(10,16,32,.35);cursor:pointer;overflow:hidden;transition:box-shadow .3s,transform .3s}
+.biq-dl .label:hover{box-shadow:0 10px 28px rgba(232,187,85,.4);transform:translateY(-2px)}
+.biq-dl .input{position:absolute;opacity:0;pointer-events:none}
+.biq-dl .circle{position:absolute;left:5px;top:5px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#e8bb55,#b07d10);color:#0f1a30;display:flex;align-items:center;justify-content:center;transition:left .6s cubic-bezier(.22,1,.36,1)}
+.biq-dl .icon{width:22px;height:22px;transition:opacity .3s,transform .3s}
+.biq-dl .square{position:absolute;width:12px;height:12px;border-radius:2px;background:#0f1a30;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.biq-dl .title{position:absolute;left:52px;right:0;margin:0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#f4efe4;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s}
+.biq-dl .title:nth-of-type(2){transform:translateY(28px);opacity:0}
+.biq-dl .input:checked~.circle{left:calc(100% - 45px)}
+.biq-dl .input:checked~.circle .icon{opacity:0;transform:translateY(10px)}
+.biq-dl .input:checked~.circle .square{opacity:1;transform:scale(1)}
+.biq-dl .input:checked~.title:nth-of-type(1){transform:translateY(-28px);opacity:0}
+.biq-dl .input:checked~.title:nth-of-type(2){transform:translateY(0);opacity:1;left:0;right:52px}
+.biq-dl .input:focus-visible~.circle{outline:2px solid #e8bb55;outline-offset:2px}
 /* Cinematic effect: slow push-in, teal/orange grade, vignette and a moving light sweep */
 .team-photo-in.cine { position: relative; }
 .team-photo-in.cine img { filter: contrast(1.12) saturate(1.15) brightness(0.96) sepia(0.12); animation: cineZoom 12s ease-in-out infinite alternate; transform-origin: 50% 35%; }
@@ -4727,7 +4743,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // decode effect on eyebrow labels
   var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/_';
   function decode(el){
-    var t=el.textContent,i=0;if(!t.trim())return;
+    var t=el.dataset.final||el.textContent,i=0;if(!t.trim())return;el.dataset.final=t;
     var id=setInterval(function(){
       el.textContent=t.split('').map(function(c,k){return k<i||c===' '?c:chars[Math.random()*chars.length|0]}).join('');
       if(i++>=t.length){clearInterval(id);el.textContent=t}
@@ -4852,7 +4868,7 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
   var noImg=false;
   function load(src){return new Promise(function(r){if(!src||noImg)return r(null);var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
   function wrap(c,t,maxW){var w=(t||'').split(/\s+/),l=[],cur='';w.forEach(function(x){var n=cur?cur+' '+x:x;if(c.measureText(n).width>maxW&&cur){l.push(cur);cur=x}else cur=n});if(cur)l.push(cur);return l}
-  function txt(el,sel){var e=el.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function txt(el,sel){var e=el.querySelector(sel);return e?(e.dataset.final||e.innerHTML.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&middot;/g,'\u00b7')).replace(/\s+/g,' ').trim():''}
   function panel(c,x,y,w,h){var r=c.createLinearGradient(x,y,x,y+h);r.addColorStop(0,'rgba(255,255,255,.08)');r.addColorStop(1,'rgba(255,255,255,.02)');c.fillStyle=r;c.fillRect(x,y,w,h);c.strokeStyle='rgba(232,187,85,.45)';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5)}
   function avatar(c,im,cx,cy,R,initials){
     c.save();c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.clip();c.fillStyle='#e8bb55';c.fillRect(cx-R,cy-R,2*R,2*R);
@@ -4916,10 +4932,12 @@ t.querySelectorAll('.sub a').forEach(function(a){a.blur()});return r};})();
   }
   Object.keys(NAMES).forEach(function(id){
     var pg=document.getElementById(id),hero=pg&&pg.querySelector('.about-hero');if(!hero)return;
-    var b=document.createElement('button');b.type='button';b.className='cl-dl';b.style.marginTop='1.4rem';b.innerHTML='&#8681;&nbsp; Download PNG';
-    hero.appendChild(b);
+    var wr=document.createElement('div');wr.className='biq-dl';
+    wr.innerHTML='<label class="label"><input type="checkbox" class="input" /><span class="circle"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19V5m0 14-4-4m4 4 4-4"></path></svg><div class="square"></div></span><p class="title">Download</p><p class="title">Open</p></label>';
+    hero.appendChild(wr);var b=wr.querySelector('.input');
     function save(cv){cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Black-Iron-Quantum-AI-'+NAMES[id]+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png')}
-    b.addEventListener('click',async function(){
+    b.addEventListener('change',async function(){
+      if(!b.checked)return;setTimeout(function(){b.checked=false},3500);
       noImg=false;
       try{save(await build(pg))}
       catch(e){
